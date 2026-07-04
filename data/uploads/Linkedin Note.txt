@@ -1,0 +1,28 @@
+Connection Request
+
+Hi [Name], I came across your profile while exploring opportunities at [Company]. I'm actively seeking roles in AI/ML and Generative AI, and I'd love to connect and learn from your experience. Thanks!
+
+Referral Request (After They Accept)
+
+
+Hi Kishor,
+I'm Aratla - AI Research Associate with Prompt Engineering and Agentic AI experience. I'm impressed by NTT DATA Services' enterprise AI work. Are there openings for LLM evaluation or agent workflow roles that match my background?
+Happy to connect.
+
+Hi [Name],
+
+Thank you for connecting!
+
+I'm interested in applying for the role below. If you feel my profile is a good match, I'd really appreciate a referral.
+
+**Job ID:** [Job ID]
+**Role:** [Role Name]
+
+**Short Intro:**
+I have 1+ year of experience in AI Research and LLM Evaluation, along with hands-on experience building GenAI applications using Python, LangChain, LangGraph, RAG, FastAPI, and Gemini/OpenAI APIs.
+
+**Resume:** Attached
+**Email:** [dileepsri9849@gmail.com](mailto:dileepsri9849@gmail.com)
+
+Thank you for your time and consideration!
+

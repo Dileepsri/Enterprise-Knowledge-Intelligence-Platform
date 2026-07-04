@@ -1,0 +1,381 @@
+Session 1 (Next)
+
+✅ Professional Report Generator V3
+
+Session 2
+
+✅ Charts
+
+Session 3
+
+✅ Streamlit Dashboard
+
+Session 4
+
+✅ PDF Export
+
+Session 5
+
+✅ Evaluation History
+
+Session 6
+
+✅ Final Testing
+
+Session 7
+
+✅ GitHub + README
+
+
+Module 6: Logging • Testing • Docker • GitHub
+Step 1: Create New Folders
+
+Create the following folders inside your project:
+
+LLM-Evaluation-Framework/
+
+logs/
+tests/
+docker/
+.github/
+Step 2: Create Logging Files
+
+Inside utils/ create:
+
+utils/
+
+logger.py
+
+Create a folder:
+
+logs/
+
+Responsibilities:
+
+Log application startup
+Log API requests
+Log evaluation results
+Log errors
+Log execution time
+
+Example log:
+
+2026-06-27 10:12:41 INFO  Application Started
+
+2026-06-27 10:12:45 INFO  User Question Received
+
+2026-06-27 10:12:46 INFO  Gemini Response Generated
+
+2026-06-27 10:12:47 INFO  RAGAS Evaluation Completed
+
+2026-06-27 10:12:48 INFO  Report Saved
+Step 3: Create Test Files
+
+Inside tests/
+
+tests/
+
+test_loader.py
+
+test_embeddings.py
+
+test_chromadb.py
+
+test_retriever.py
+
+test_rag_pipeline.py
+
+test_gemini.py
+
+test_evaluator.py
+
+test_dashboard.py
+
+We'll use
+
+pytest
+
+Each module gets its own test.
+
+Step 4: Create Docker Files
+
+Inside
+
+docker/
+
+Create
+
+Dockerfile
+
+Create in project root
+
+docker-compose.yml
+
+Responsibilities
+
+Install Python
+Install requirements
+Copy project
+Expose Streamlit port
+Start application
+Step 5: Create GitHub Files
+
+Project root
+
+README.md
+
+LICENSE
+
+requirements.txt
+
+.gitignore
+
+Inside
+
+.github/
+
+workflows/
+
+ci.yml
+
+GitHub Actions will
+
+Install dependencies
+Run tests
+Verify build
+Check formatting
+
+Every push automatically verifies the project.
+
+Step 6: Project Documentation
+
+Create inside
+
+docs/
+
+architecture.md
+
+installation.md
+
+api_reference.md
+
+deployment.md
+
+These documents explain:
+
+Project architecture
+Installation
+API usage
+Deployment
+Step 7: Final Project Structure
+LLM-Evaluation-Framework/
+
+│
+├── app.py
+├── README.md
+├── LICENSE
+├── requirements.txt
+├── .gitignore
+├── .env.example
+│
+├── config/
+├── models/
+├── retrieval/
+├── evaluation/
+├── dashboard/
+├── prompts/
+├── utils/
+├── tests/
+├── logs/
+├── outputs/
+├── docs/
+├── docker/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+Step 8: GitHub Repository
+
+Create a repository:
+
+LLM-Evaluation-Framework
+
+Push:
+
+git init
+
+git add .
+
+git commit -m "Initial Commit"
+
+git branch -M main
+
+git remote add origin <repository-url>
+
+git push -u origin main
+Step 9: Verify Everything
+
+Before considering the project complete, verify that:
+
+✅ Application starts without errors
+✅ Gemini API works
+✅ Documents are indexed in ChromaDB
+✅ RAG pipeline retrieves relevant context
+✅ Evaluation metrics are calculated
+✅ Dashboard displays results
+✅ JSON reports are generated
+✅ CSV reports are generated
+✅ Logs are written
+✅ Tests pass
+✅ Docker container starts successfully
+✅ Project is pushed to GitHub with a complete README
+Final Result
+
+At the end of all six modules, you'll have a project that includes:
+
+✅ Gemini-powered RAG system
+✅ ChromaDB vector store
+✅ RAGAS-based evaluation
+✅ Custom evaluation metrics
+✅ Interactive Streamlit dashboard
+✅ JSON and CSV report generation
+✅ Centralized logging
+✅ Automated testing with pytest
+✅ Docker support
+✅ GitHub Actions CI
+✅ Professional documentation
+✅ GitHub-ready repository
+One suggestion before we start coding
+
+Right now, we've outlined the complete architecture. The next phase should be implementation, not more planning.
+
+We'll start with Module 1, Step 1, write the code, run it, test it, and only then move to the next step. That way, you'll end up with a working project instead of just a design. By the time we finish, every file in this structure will contain real, production-quality code.
+
+
+
+Project Output:
+
+Step 1: Open the project
+cd "D:\LLM Evaluation Framework\LLM-Evaluation-Framework"
+Step 2: Activate the virtual environment
+
+If it's not already active:
+
+.\.venv\Scripts\Activate.ps1
+
+Your terminal should look like:
+
+(.venv) PS D:\LLM Evaluation Framework\LLM-Evaluation-Framework>
+Step 3: Start Streamlit
+
+Run:
+
+streamlit run dashboard/app.py
+
+or
+
+python -m streamlit run dashboard/app.py
+
+If both work, I recommend using:
+
+python -m streamlit run dashboard/app.py
+
+because it's more reliable with imports.
+
+Step 4: Open the browser
+
+It should automatically open.
+
+If not, go to:
+
+http://localhost:8501
+Step 5: Upload the sample document
+
+Upload:
+
+data/sample.txt
+
+(or whichever document you've been using).
+
+Wait until you see:
+
+Document Indexed Successfully
+Step 6: Ask a question
+
+Example:
+
+What is LangChain?
+
+Click:
+
+🚀 Generate Answer
+Step 7: Verify everything
+
+Check that you see:
+
+✅ AI Statistics
+✅ Retrieved Context
+✅ Generated Answer
+✅ Evaluation Summary
+✅ Metric Cards
+✅ Bar Chart
+✅ Radar Chart
+✅ Download JSON
+✅ Download CSV
+✅ Download HTML
+Step 8: Test downloads
+
+Click:
+
+Download JSON
+Download CSV
+Download HTML
+
+Make sure all files download successfully.
+
+Step 9: Check the outputs folder
+
+Run:
+
+dir outputs
+
+You should see newly generated report files (if your report generator is configured to save them).
+
+If you get any error
+
+Don't try to fix it yourself.
+
+Just copy the entire error message or take a screenshot and send it to me. We'll fix it together.
+
+Final suggestion
+
+Once this run succeeds from start to finish, you'll have verified the complete workflow:
+
+Upload Document
+        ↓
+Document Loader
+        ↓
+Chunking
+        ↓
+ChromaDB
+        ↓
+Retriever
+        ↓
+Gemini
+        ↓
+Evaluation
+        ↓
+Charts
+        ↓
+Reports
+        ↓
+Downloads
+
+That's the full demonstration flow you can use in interviews and for your GitHub project.
+
+
+
+
+
+
+
+

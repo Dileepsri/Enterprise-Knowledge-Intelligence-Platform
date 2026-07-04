@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Study Notes — Dileep 2026 | Simple Explanations</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f6ff;
+  --surface:#ffffff;
+  --border:#e4e6ff;
+  --text:#1a1b2e;
+  --text2:#4a4e72;
+  --text3:#9295b8;
+  --ink:#16172a;
+
+  /* Week colours */
+  --w1:#5c3dfa; --w1l:#eeebff; --w1m:#c4b8fd;
+  --w2:#0f7e60; --w2l:#e0f5ee; --w2m:#9dd8c4;
+  --w3:#b84d00; --w3l:#fff0e5; --w3m:#ffc39c;
+  --w4:#1059a8; --w4l:#e5f0ff; --w4m:#96c0f3;
+
+  --yellow:#fef9e0; --yellow-b:#f5d000;
+  --pink:#fff0f8; --pink-b:#e8499a;
+  --mint:#e6fff6; --mint-b:#00a676;
+
+  --r:10px; --rl:16px;
+}
+
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size:15px;
+  line-height:1.7;
+}
+
+/* ─── SIDEBAR ─── */
+#sb{
+  position:fixed;top:0;left:0;width:260px;height:100vh;
+  background:var(--surface);border-right:1.5px solid var(--border);
+  overflow-y:auto;z-index:300;
+  display:flex;flex-direction:column;
+}
+.sb-brand{
+  padding:1.1rem 1.2rem;
+  background:linear-gradient(135deg,#5c3dfa,#a855f7);
+  color:#fff;
+  flex-shrink:0;
+}
+.sb-brand h1{font-size:13px;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+.sb-brand p{font-size:11px;opacity:.75;margin-top:3px;font-weight:600}
+
+.prog-wrap{padding:.8rem 1.2rem;border-bottom:1.5px solid var(--border)}
+.prog-label{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--text3);margin-bottom:5px}
+.prog-track{height:7px;background:var(--border);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#5c3dfa,#a855f7);transition:width .4s}
+
+.sb-group{padding:.4rem 0}
+.sb-group-label{
+  font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--text3);padding:.5rem 1.2rem .2rem;
+}
+.nl{
+  display:flex;align-items:center;gap:9px;
+  padding:.44rem 1.2rem;font-size:13px;font-weight:600;
+  color:var(--text2);cursor:pointer;
+  border-left:3px solid transparent;transition:all .12s;
+  user-select:none;
+}
+.nl:hover{background:#f4f4ff;color:var(--text)}
+.nl.on{background:var(--w1l);color:var(--w1);border-left-color:var(--w1);font-weight:800}
+.nl .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.nl .ico{font-size:16px;width:18px;flex-shrink:0}
+
+/* ─── MAIN ─── */
+#main{margin-left:260px;padding:2rem 2.5rem;max-width:1080px}
+.pg{display:none}.pg.on{display:block}
+
+/* ─── HERO BAND ─── */
+.hero{
+  border-radius:var(--rl);padding:1.8rem 2rem;margin-bottom:2rem;
+  display:flex;align-items:center;gap:1.5rem;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;right:-30px;top:-30px;
+  width:180px;height:180px;border-radius:50%;
+  opacity:.12;
+}
+.hero-emoji{font-size:52px;flex-shrink:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.15))}
+.hero-text h2{font-size:22px;font-weight:900;color:#fff;line-height:1.2}
+.hero-text p{font-size:13.5px;color:rgba(255,255,255,.82);margin-top:.4rem;font-weight:600}
+.hero-week{
+  margin-left:auto;flex-shrink:0;
+  background:rgba(255,255,255,.25);color:#fff;
+  font-size:12px;font-weight:800;padding:.4rem 1rem;
+  border-radius:99px;border:1.5px solid rgba(255,255,255,.4);
+  white-space:nowrap;
+}
+.w1-hero{background:linear-gradient(135deg,#5c3dfa,#8b5cf6)}
+.w2-hero{background:linear-gradient(135deg,#0f7e60,#10b981)}
+.w3-hero{background:linear-gradient(135deg,#b84d00,#f97316)}
+.w4-hero{background:linear-gradient(135deg,#1059a8,#3b82f6)}
+
+/* ─── SECTION HEADERS ─── */
+.sec-head{
+  display:flex;align-items:center;gap:.75rem;
+  margin:2rem 0 1rem;padding-bottom:.5rem;
+  border-bottom:2px solid var(--border);
+}
+.sec-head .day-badge{
+  font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;
+  padding:3px 10px;border-radius:99px;white-space:nowrap;
+}
+.sec-head h3{font-size:18px;font-weight:900;color:var(--ink)}
+
+/* ─── SIMPLE EXPLANATION CARD ─── */
+.explain{
+  background:var(--yellow);
+  border:2px solid var(--yellow-b);
+  border-radius:var(--rl);padding:1.2rem 1.4rem;
+  margin-bottom:1.2rem;
+}
+.explain-head{
+  display:flex;align-items:center;gap:.6rem;
+  font-size:14px;font-weight:900;color:#7a5c00;margin-bottom:.5rem;
+}
+.explain-head .emoji{font-size:20px}
+.explain p,.explain li{font-size:14px;color:#5c4400;line-height:1.8;font-weight:600}
+.explain ul{padding-left:1.3rem;margin-top:.3rem}
+.explain li{margin-bottom:.3rem}
+
+/* ─── CONCEPT CARD ─── */
+.concept{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--rl);padding:1.3rem 1.5rem;margin-bottom:1.2rem;
+}
+.concept-title{font-size:15px;font-weight:900;color:var(--ink);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.concept p,.concept li{font-size:14px;color:var(--text2);line-height:1.8;font-weight:600}
+.concept ul{padding-left:1.3rem;margin:.4rem 0}
+.concept li{margin-bottom:.35rem}
+.concept h4{font-size:13.5px;font-weight:900;color:var(--ink);margin:1rem 0 .4rem}
+
+/* ─── ANALOGY CARD ─── */
+.analogy{
+  background:var(--mint);border:2px solid var(--mint-b);
+  border-radius:var(--rl);padding:1rem 1.3rem;margin-bottom:1rem;
+}
+.analogy-head{font-size:13px;font-weight:900;color:#007a58;margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem}
+.analogy p{font-size:14px;color:#006046;font-weight:600;line-height:1.75}
+
+/* ─── REMEMBER BOX ─── */
+.remember{
+  background:var(--pink);border:2px solid var(--pink-b);
+  border-radius:var(--rl);padding:1rem 1.3rem;margin-bottom:1rem;
+}
+.remember-head{font-size:13px;font-weight:900;color:#9e1060;margin-bottom:.4rem}
+.remember p,.remember li{font-size:14px;color:#7a0047;font-weight:600;line-height:1.75}
+.remember ul{padding-left:1.2rem;margin-top:.3rem}
+
+/* ─── CODE BLOCK ─── */
+pre{
+  background:#16172a;color:#cdd6f4;
+  border-radius:var(--r);padding:1rem 1.2rem;
+  font-size:13px;line-height:1.7;overflow-x:auto;
+  margin:.7rem 0 1.1rem;
+  font-family:'JetBrains Mono',monospace;
+  border:1.5px solid #2a2d4a;
+}
+pre .kw{color:#cba6f7}
+pre .str{color:#a6e3a1}
+pre .cm{color:#585b70;font-style:italic}
+pre .fn{color:#89b4fa}
+pre .cls{color:#f9e2af}
+pre .num{color:#fab387}
+pre .dec{color:#f38ba8}
+.code-label{
+  font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--text3);margin-bottom:4px;margin-top:.8rem;
+}
+
+/* ─── INTERVIEW Q&A ─── */
+.qa-box{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--r);margin-bottom:.7rem;overflow:hidden;
+}
+.qa-q{
+  padding:.85rem 1.1rem;font-size:14px;font-weight:700;
+  cursor:pointer;display:flex;align-items:flex-start;
+  justify-content:space-between;gap:.5rem;user-select:none;
+  color:var(--ink);
+}
+.qa-q:hover{background:#f4f4ff}
+.qa-q span.arr{font-size:16px;flex-shrink:0;margin-top:1px;transition:transform .2s;color:var(--text3)}
+.qa-q.open span.arr{transform:rotate(90deg)}
+.qa-ans{
+  display:none;padding:.85rem 1.1rem 1rem;
+  border-top:1.5px solid var(--border);
+  font-size:14px;color:var(--text2);line-height:1.8;
+  background:#fafbff;font-weight:600;
+}
+.qa-ans.open{display:block}
+.qa-ans ul{padding-left:1.2rem;margin-top:.3rem}
+.qa-ans li{margin-bottom:.3rem}
+.qa-ans strong{color:var(--ink);font-weight:800}
+
+/* ─── COMPARISON TABLE ─── */
+.tbl{width:100%;border-collapse:collapse;margin:.8rem 0 1.3rem;font-size:13.5px}
+.tbl th{
+  background:var(--w1l);color:var(--w1);
+  padding:.6rem .9rem;text-align:left;font-weight:800;font-size:12px;
+  text-transform:uppercase;letter-spacing:.05em;
+  border:.5px solid var(--border);
+}
+.tbl td{
+  padding:.6rem .9rem;border:.5px solid var(--border);
+  color:var(--text2);vertical-align:top;font-weight:600;
+}
+.tbl tr:nth-child(even) td{background:var(--bg)}
+.tbl td:first-child{font-weight:800;color:var(--ink)}
+
+/* ─── GRID ─── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:700px){.g2{grid-template-columns:1fr}}
+
+/* ─── STEP LIST ─── */
+.steps{counter-reset:step;padding:0;margin:.5rem 0}
+.step{
+  display:flex;gap:.9rem;margin-bottom:1rem;
+  align-items:flex-start;
+}
+.step-num{
+  counter-increment:step;
+  background:var(--w1);color:#fff;
+  font-size:13px;font-weight:900;
+  min-width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:2px;
+}
+.step-body{font-size:14px;color:var(--text2);font-weight:600;line-height:1.75}
+.step-body strong{color:var(--ink);font-weight:800}
+
+/* ─── TAG PILL ─── */
+.pill{
+  display:inline-block;font-size:11.5px;font-weight:800;
+  padding:2px 9px;border-radius:99px;margin:1px;
+}
+.p-pu{background:var(--w1l);color:var(--w1)}
+.p-gn{background:var(--w2l);color:var(--w2)}
+.p-or{background:var(--w3l);color:var(--w3)}
+.p-bl{background:var(--w4l);color:var(--w4)}
+
+/* ─── CHECKLIST ─── */
+.chk label{
+  display:flex;align-items:flex-start;gap:.75rem;
+  padding:.55rem 0;font-size:14px;font-weight:600;
+  cursor:pointer;border-bottom:1px solid var(--border);color:var(--text2);
+}
+.chk label:last-child{border-bottom:none}
+.chk input[type=checkbox]{margin-top:2px;accent-color:var(--w1);width:16px;height:16px;flex-shrink:0}
+.chk label.done span{text-decoration:line-through;color:var(--text3)}
+
+/* ─── WELCOME PAGE ─── */
+.welcome-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:1.5rem}
+.wcard{
+  border-radius:var(--rl);padding:1.2rem 1.3rem;
+  border:2px solid;cursor:pointer;transition:transform .15s;
+}
+.wcard:hover{transform:translateY(-2px)}
+.wcard h3{font-size:16px;font-weight:900;margin-bottom:.3rem}
+.wcard p{font-size:13px;font-weight:600;opacity:.8}
+.wcard .days{font-size:12px;font-weight:800;opacity:.7;margin-top:.5rem}
+.wc1{background:var(--w1l);border-color:var(--w1m);color:var(--w1)}
+.wc2{background:var(--w2l);border-color:var(--w2m);color:var(--w2)}
+.wc3{background:var(--w3l);border-color:var(--w3m);color:var(--w3)}
+.wc4{background:var(--w4l);border-color:var(--w4m);color:var(--w4)}
+
+.big-tip{
+  background:linear-gradient(135deg,#5c3dfa,#a855f7);
+  border-radius:var(--rl);padding:1.3rem 1.5rem;margin-bottom:1.5rem;color:#fff;
+}
+.big-tip h3{font-size:17px;font-weight:900;margin-bottom:.5rem}
+.big-tip p{font-size:14px;opacity:.9;font-weight:600;line-height:1.7}
+
+code{
+  background:#f0f0ff;border:1px solid var(--w1m);
+  border-radius:4px;padding:1px 6px;
+  font-size:12.5px;font-family:'JetBrains Mono',monospace;
+  color:var(--w1);font-weight:700;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<nav id="sb">
+  <div class="sb-brand">
+    <h1>🧠 Simple AI Notes</h1>
+    <p>Dileep · Interview Prep 2026</p>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span>Topics Read</span><span id="pct">0%</span></div>
+    <div class="prog-track"><div class="prog-fill" id="pfill" style="width:0%"></div></div>
+  </div>
+
+  <div class="sb-group">
+    <div class="sb-group-label">Start</div>
+    <div class="nl on" onclick="go('home')"><span class="ico">🏠</span> Home</div>
+  </div>
+
+  <div class="sb-group">
+    <div class="sb-group-label">📘 Week 1 — Days 1–7</div>
+    <div class="nl" onclick="go('d1')"><span class="dot" style="background:#5c3dfa"></span> Day 1 · How LLMs Work</div>
+    <div class="nl" onclick="go('d2')"><span class="dot" style="background:#5c3dfa"></span> Day 2 · LLM Settings & Types</div>
+    <div class="nl" onclick="go('d3')"><span class="dot" style="background:#5c3dfa"></span> Day 3 · Prompt Engineering</div>
+    <div class="nl" onclick="go('d4')"><span class="dot" style="background:#5c3dfa"></span> Day 4 · Context Engineering</div>
+    <div class="nl" onclick="go('d5')"><span class="dot" style="background:#5c3dfa"></span> Day 5 · Structured Outputs</div>
+    <div class="nl" onclick="go('d6')"><span class="dot" style="background:#5c3dfa"></span> Day 6 · AI APIs</div>
+    <div class="nl" onclick="go('d7')"><span class="dot" style="background:#5c3dfa"></span> Day 7 · Week 1 Review</div>
+  </div>
+
+  <div class="sb-group">
+    <div class="sb-group-label">📗 Week 2 — Days 8–14</div>
+    <div class="nl" onclick="go('d8')"><span class="dot" style="background:#0f7e60"></span> Day 8 · LangChain & LCEL</div>
+    <div class="nl" onclick="go('d9')"><span class="dot" style="background:#0f7e60"></span> Day 9 · Structured + Memory</div>
+    <div class="nl" onclick="go('d10')"><span class="dot" style="background:#0f7e60"></span> Day 10 · Tool Calling & Agents</div>
+    <div class="nl" onclick="go('d11')"><span class="dot" style="background:#0f7e60"></span> Day 11 · LangGraph Basics</div>
+    <div class="nl" onclick="go('d12')"><span class="dot" style="background:#0f7e60"></span> Day 12 · Multi-Agent Systems</div>
+    <div class="nl" onclick="go('d13')"><span class="dot" style="background:#0f7e60"></span> Day 13 · LangSmith & Streaming</div>
+    <div class="nl" onclick="go('d14')"><span class="dot" style="background:#0f7e60"></span> Day 14 · Week 2 Review</div>
+  </div>
+
+  <div class="sb-group">
+    <div class="sb-group-label">📙 Week 3 — Days 15–21</div>
+    <div class="nl" onclick="go('d15')"><span class="dot" style="background:#b84d00"></span> Day 15 · RAG Pipeline</div>
+    <div class="nl" onclick="go('d16')"><span class="dot" style="background:#b84d00"></span> Day 16 · Advanced Retrieval</div>
+    <div class="nl" onclick="go('d17')"><span class="dot" style="background:#b84d00"></span> Day 17 · Vector Databases</div>
+    <div class="nl" onclick="go('d18')"><span class="dot" style="background:#b84d00"></span> Day 18 · RAGAS & DeepEval</div>
+    <div class="nl" onclick="go('d19')"><span class="dot" style="background:#b84d00"></span> Day 19 · LLM Observability</div>
+    <div class="nl" onclick="go('d20')"><span class="dot" style="background:#b84d00"></span> Day 20 · FastAPI & Docker</div>
+    <div class="nl" onclick="go('d21')"><span class="dot" style="background:#b84d00"></span> Day 21 · Week 3 Review</div>
+  </div>
+
+  <div class="sb-group">
+    <div class="sb-group-label">📕 Week 4 — Days 22–30</div>
+    <div class="nl" onclick="go('d22')"><span class="dot" style="background:#1059a8"></span> Day 22–24 · Your 3 Projects</div>
+    <div class="nl" onclick="go('d25')"><span class="dot" style="background:#1059a8"></span> Day 25 · System Design</div>
+    <div class="nl" onclick="go('d26')"><span class="dot" style="background:#1059a8"></span> Day 26 · Behavioral Q&A</div>
+    <div class="nl" onclick="go('d27')"><span class="dot" style="background:#1059a8"></span> Day 27–30 · Mock Interviews</div>
+  </div>
+</nav>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main id="main">
+
+<!-- ══════════════════════════════════════ HOME ══════════════════════════════════════ -->
+<div class="pg on" id="pg-home">
+  <div class="big-tip">
+    <h3>🎯 How to Use These Notes</h3>
+    <p>Every topic is explained like you're teaching a curious 10-year-old. First read the simple story 🟡, then the real explanation 💡, then the code 💻, then answer the interview questions out loud 🎤. Don't just read — say it out loud. That's how you remember it.</p>
+  </div>
+
+  <div class="welcome-grid">
+    <div class="wcard wc1" onclick="go('d1')">
+      <h3>📘 Week 1</h3>
+      <p>LLM Fundamentals + Prompt Engineering</p>
+      <div class="days">Days 1–7 · 7 topics</div>
+    </div>
+    <div class="wcard wc2" onclick="go('d8')">
+      <h3>📗 Week 2</h3>
+      <p>LangChain, Agents & LangGraph</p>
+      <div class="days">Days 8–14 · 7 topics</div>
+    </div>
+    <div class="wcard wc3" onclick="go('d15')">
+      <h3>📙 Week 3</h3>
+      <p>RAG, Vector DBs, Evaluation</p>
+      <div class="days">Days 15–21 · 7 topics</div>
+    </div>
+    <div class="wcard wc4" onclick="go('d22')">
+      <h3>📕 Week 4</h3>
+      <p>Projects, System Design, Interviews</p>
+      <div class="days">Days 22–30 · 4 topics</div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">📋 Your Daily Routine</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><strong>Morning (9–11am):</strong> Open today's notes. Read the simple story first, then the real explanation. Write key ideas in your own words without looking.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Afternoon (1–3pm):</strong> Open VS Code. Write the code from the notes. Don't copy-paste — type it. Run it. Break it on purpose. Fix it.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Evening (7–8:30pm):</strong> Close the notes. Answer the interview Q&As OUT LOUD. Record yourself once a week to catch filler words like "umm" and "like".</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Night (9–10pm):</strong> Apply to 3–5 jobs. Review tomorrow's topic headings so your brain starts processing overnight.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ DAY 1 ══════════════════════════════════════ -->
+<div class="pg" id="pg-d1">
+  <div class="hero w1-hero">
+    <div class="hero-emoji">🧠</div>
+    <div class="hero-text">
+      <h2>Day 1 — How LLMs Work</h2>
+      <p>Transformer architecture · Attention · Tokenization · Context window</p>
+    </div>
+    <div class="hero-week">Week 1 · Day 1</div>
+  </div>
+
+  <!-- TOPIC 1 -->
+  <div class="sec-head">
+    <span class="day-badge p-pu">Topic 1</span>
+    <h3>What is an LLM?</h3>
+  </div>
+
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Simple Story — Imagine This!</div>
+    <p>Imagine you have a super smart friend who has read every book, every website, and every chat message in the whole world. Now you ask them a question and they answer. <strong>That's basically an LLM!</strong></p>
+    <p style="margin-top:.5rem">LLM stands for <strong>Large Language Model</strong>. It's a computer program that learned from reading billions of words. It learned patterns like "when someone says Good Morning, people usually say Good Morning back" — but for much more complex ideas too.</p>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">💡 The Real Explanation</div>
+    <p>An LLM is a neural network trained to predict the next word (token) given all previous words. By learning to predict well across billions of documents, it learns grammar, facts, reasoning patterns, coding, and more. Examples: GPT-4o (OpenAI), Gemini 1.5 Pro (Google), Claude 3.5 (Anthropic).</p>
+    <h4>Key terms to know:</h4>
+    <ul>
+      <li><strong>Parameters:</strong> The "memories" inside the model. GPT-4 has ~1.7 trillion parameters.</li>
+      <li><strong>Training:</strong> The process of feeding the model massive text and adjusting parameters to predict better.</li>
+      <li><strong>Inference:</strong> When the trained model generates responses — what happens when you chat with it.</li>
+    </ul>
+  </div>
+
+  <!-- TOPIC 2 -->
+  <div class="sec-head">
+    <span class="day-badge p-pu">Topic 2</span>
+    <h3>Transformer Architecture</h3>
+  </div>
+
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Simple Story — Imagine This!</div>
+    <p>Imagine you're reading the sentence: <em>"The bank by the river overflows."</em></p>
+    <p style="margin-top:.5rem">What does "bank" mean here? A money bank? Or a riverbank? To figure it out, you look at the other words — especially "river." Your brain checks all the other words and connects dots. <strong>That's exactly what the Transformer does!</strong> It's called <strong>Attention</strong> — the model "pays attention" to all other words to understand the meaning of each word.</p>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">💡 The Real Explanation</div>
+    <p>The Transformer is the architecture powering all modern LLMs. Its secret weapon is <strong>Self-Attention</strong>.</p>
+    <h4>Self-Attention (the most important concept)</h4>
+    <p>For every word (token) in the input, attention computes: <em>how much should I look at every other word to understand THIS word?</em> Result: "bank" attends heavily to "river" → model understands it's a riverbank, not a money bank.</p>
+    <h4>Multi-Head Attention</h4>
+    <p>Multiple attention "heads" run at the same time, each learning different relationship types — one head might learn grammar relationships, another learns meaning relationships, another learns coreference (who "she" refers to).</p>
+    <h4>Other components:</h4>
+    <ul>
+      <li><strong>Positional Encoding:</strong> Attention doesn't naturally know word order (word 1 vs word 5). Positional encodings inject position information into each token.</li>
+      <li><strong>Feed-Forward Layers:</strong> After attention aggregates context, these layers apply transformations per token — adding more "processing power."</li>
+      <li><strong>Layer Normalization:</strong> Keeps numbers stable across the many stacked layers, making training reliable.</li>
+    </ul>
+  </div>
+
+  <div class="analogy">
+    <div class="analogy-head">🟢 Real-World Analogy</div>
+    <p>Imagine a classroom of 20 students discussing a book. Every student can whisper to every other student simultaneously and ask "what part of the book are you thinking about?" Then each student combines all those whispers to form their understanding. That's multi-head attention — everyone talking to everyone at once.</p>
+  </div>
+
+  <!-- TOPIC 3 -->
+  <div class="sec-head">
+    <span class="day-badge p-pu">Topic 3</span>
+    <h3>Tokenization</h3>
+  </div>
+
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Simple Story — Imagine This!</div>
+    <p>Computers can't read words directly — they can only understand numbers. So before an LLM reads anything, it breaks text into small pieces called <strong>tokens</strong>, and gives each token a number. Think of it like breaking a LEGO set — "playing" might become ["play", "ing"]. Then the model sees numbers, not letters!</p>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">💡 The Real Explanation</div>
+    <p><strong>BPE (Byte Pair Encoding)</strong> is the most common tokenization method. It breaks words into common subword pieces based on how often they appear together in training data.</p>
+    <h4>Quick facts:</h4>
+    <ul>
+      <li>~4 English characters ≈ 1 token on average</li>
+      <li>"Hello world" = 2 tokens · "ChatGPT" = 3 tokens (Chat, G, PT)</li>
+      <li>Code and non-English text use more tokens per word</li>
+      <li>1,000 tokens ≈ 750 English words</li>
+    </ul>
+    <h4>Why it matters in interviews:</h4>
+    <ul>
+      <li>More tokens = more cost and slower response</li>
+      <li>Context window is measured in tokens — know the limits of each model</li>
+      <li>Tokenization affects prompt design — certain phrasings are more token-efficient</li>
+    </ul>
+  </div>
+
+  <!-- TOPIC 4 -->
+  <div class="sec-head">
+    <span class="day-badge p-pu">Topic 4</span>
+    <h3>Context Window</h3>
+  </div>
+
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Simple Story — Imagine This!</div>
+    <p>Imagine you have a piece of paper that can only hold 1,000 words. Everything you write to the AI and everything it writes back — it all has to fit on that paper. Once the paper is full, the AI can't see the earliest things you wrote. <strong>That paper is the context window!</strong></p>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">💡 The Real Explanation</div>
+    <p>The context window is the maximum number of tokens an LLM can process in a single call — input + output combined. Everything outside the window is invisible to the model.</p>
+    <table class="tbl">
+      <tr><th>Model</th><th>Context Window</th><th>≈ Pages of Text</th></tr>
+      <tr><td>GPT-4o</td><td>128,000 tokens</td><td>~96 pages</td></tr>
+      <tr><td>Gemini 1.5 Pro</td><td>1,000,000 tokens</td><td>~750 pages</td></tr>
+      <tr><td>Claude 3.5</td><td>200,000 tokens</td><td>~150 pages</td></tr>
+    </table>
+    <p><strong>"Lost in the Middle" problem:</strong> LLMs pay most attention to the beginning and end of context. Information buried in the middle gets underweighted — even in models with huge context windows. This is why good retrieval (RAG) matters even for big-context models.</p>
+  </div>
+
+  <div class="remember">
+    <div class="remember-head">🔴 Remember for Interviews</div>
+    <p>If asked "Why do we need RAG if Gemini has 1M token context?" — answer: Cost (filling 1M tokens is expensive), speed (longer context = slower), and the "lost in the middle" problem. RAG gives the model only the most relevant pieces, not everything.</p>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Interview Q&A</span><h3>Day 1 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">What is self-attention and why does it matter? <span class="arr">▶</span></div><div class="qa-ans">Self-attention lets each token "look at" all other tokens in the sequence to understand its meaning in context. For example, "bank" in "bank by the river" — attention helps the model attend heavily to "river" to resolve that "bank" means riverbank, not a financial institution. Without attention, older models like RNNs had to compress all context into a single fixed-size vector, losing long-range dependencies. Multi-head attention runs multiple attention processes in parallel, each learning different relationship types — grammar, meaning, coreference.</div></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">What is tokenization and why does it affect your work? <span class="arr">▶</span></div><div class="qa-ans">Tokenization breaks raw text into numeric IDs the model can process. BPE (Byte Pair Encoding) is the standard method — it splits words into common subword pieces. Why it matters: (1) Cost — more tokens = higher API cost; (2) Speed — more tokens = slower response; (3) Context limit — context window is measured in tokens, not words. In my work, token efficiency matters when designing prompt chains — verbose prompts waste tokens and increase latency. Understanding tokenization helps me write tighter, more efficient prompts.</div></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">Explain the "lost in the middle" problem. How does it affect RAG design? <span class="arr">▶</span></div><div class="qa-ans">LLMs disproportionately attend to the beginning and end of long contexts, underweighting the middle — even with large context windows. This means if you stuff 50 retrieved chunks into context and the relevant one is chunk #25, the model may effectively ignore it. In RAG design, this means: (1) Always place the most relevant retrieved chunks FIRST or LAST in the context; (2) Use re-ranking to ensure the best chunk isn't buried in the middle; (3) Keep retrieved context tight — fewer high-quality chunks beats many low-quality ones. In my Agentic RAG project, MMR retrieval + metadata filtering reduced irrelevant context by ~30%, which directly helps this problem.</div></div>
+</div>
+
+<!-- ══════════════════════════════════════ DAY 2 ══════════════════════════════════════ -->
+<div class="pg" id="pg-d2">
+  <div class="hero w1-hero">
+    <div class="hero-emoji">🎛️</div>
+    <div class="hero-text">
+      <h2>Day 2 — LLM Settings & Model Types</h2>
+      <p>Temperature · Top-p · Hallucination · RLHF · Base vs Instruction-tuned</p>
+    </div>
+    <div class="hero-week">Week 1 · Day 2</div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Topic 1</span><h3>Generation Parameters</h3></div>
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Simple Story — Imagine This!</div>
+    <p>Imagine the AI is a DJ spinning music. <strong>Temperature</strong> is the volume knob for randomness. Turn it to 0 — the DJ always plays the most popular song (safe, predictable). Turn it to 1.0 — the DJ sometimes plays weird experimental music (creative, surprising). <strong>Top-p</strong> is like telling the DJ: "Only pick from songs that make up 90% of the playlist's popularity" — it cuts out the very rare, very weird choices.</p>
+  </div>
+  <div class="concept">
+    <div class="concept-title">💡 The Real Explanation</div>
+    <table class="tbl">
+      <tr><th>Parameter</th><th>What it controls</th><th>Best value for...</th></tr>
+      <tr><td>temperature</td><td>Randomness of output. 0 = deterministic, 1+ = creative</td><td>0 for facts/code, 0.7 for balanced, 1.0 for creative writing</td></tr>
+      <tr><td>top_p</td><td>Sample from tokens covering top P% of probability mass</td><td>0.9 is a good default; lower = less random</td></tr>
+      <tr><td>top_k</td><td>Limit sampling to top K most probable tokens</td><td>40–100 common; lower = more focused</td></tr>
+      <tr><td>max_tokens</td><td>Hard cap on output length</td><td>Set based on expected output size</td></tr>
+      <tr><td>stop</td><td>Generation stops when this string appears</td><td>Use to prevent over-generation</td></tr>
+    </table>
+    <div class="remember">
+      <div class="remember-head">🔴 Quick Rule</div>
+      <p>In my work: <strong>temperature=0</strong> for LLM evaluation tasks (consistent, reproducible scores), <strong>temperature=0.3</strong> for prompt benchmarking (slight variation to test consistency), <strong>temperature=0.7</strong> for agentic research tasks (creative enough to explore).</p>
+    </div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Topic 2</span><h3>Base Model vs Instruction-Tuned Model</h3></div>
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Simple Story — Imagine This!</div>
+    <p>A <strong>base model</strong> is like a kid who read every book in the library but was never taught to be polite or follow instructions. Ask them "What's 2+2?" and they might just keep writing random math because they're just trained to predict the next word!</p>
+    <p style="margin-top:.5rem">An <strong>instruction-tuned model</strong> is the same kid, but now they went to school where teachers trained them to answer questions helpfully, politely, and safely. Now when you ask "What's 2+2?" they say "4!" That's ChatGPT, Gemini, Claude.</p>
+  </div>
+  <div class="concept">
+    <div class="concept-title">💡 The Real Explanation</div>
+    <ul>
+      <li><strong>Base model:</strong> Trained purely on next-token prediction over massive text. Great at completion, bad at following instructions. Example: Llama 3 base.</li>
+      <li><strong>Instruction-tuned:</strong> Fine-tuned on (instruction, response) pairs + RLHF. Follows instructions, refuses harmful requests, responds conversationally. Example: GPT-4o, Gemini 1.5 Pro, Claude 3.5.</li>
+    </ul>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Topic 3</span><h3>RLHF — What It Is and Why YOUR Work Matters</h3></div>
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Simple Story — Imagine This!</div>
+    <p>Imagine you're training a dog. The dog tries to do a trick. If it does it right, you give a treat 🍖. If it does it wrong, no treat. Over thousands of tries, the dog learns what "right" means based on your feedback. <strong>RLHF is exactly this — but for AI!</strong></p>
+    <p style="margin-top:.5rem">Human evaluators (like you at Keywords Studios!) rate AI responses. Those ratings train a "reward model" that learns what good responses look like. Then the AI is trained to maximize that reward. <strong>Your daily evaluations were literally training the AI!</strong></p>
+  </div>
+  <div class="concept">
+    <div class="concept-title">💡 The Real Explanation</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><strong>SFT (Supervised Fine-Tuning):</strong> Fine-tune base model on (instruction, ideal response) pairs written by humans.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Reward Model Training:</strong> Human evaluators rank multiple model responses. A reward model is trained to predict these rankings.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><strong>PPO Optimization:</strong> The LLM is fine-tuned via Proximal Policy Optimization to maximize the reward model's score.</div></div>
+    </div>
+    <div class="analogy">
+      <div class="analogy-head">🟢 Why This Connects to YOUR Keywords Studios Work</div>
+      <p>When you evaluated 650+ responses per month with CoT rubrics, you were generating the human feedback that feeds step 2. Your failure documentation (hallucination, format violation, reasoning gap) helped the reward model learn exactly what "bad" looks like. You weren't just scoring — you were shaping model behavior for the next training cycle.</p>
+    </div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Topic 4</span><h3>Hallucination — What It Is and How You Caught It</h3></div>
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Simple Story — Imagine This!</div>
+    <p>Imagine asking your friend "Who won the cricket World Cup in 1887?" and your friend confidently says "India won!" even though there was no World Cup in 1887. Your friend doesn't know the answer but says something that sounds right. <strong>That's hallucination!</strong> The AI makes up things that sound correct but are completely wrong.</p>
+  </div>
+  <div class="concept">
+    <div class="concept-title">💡 The Real Explanation</div>
+    <p>Hallucination happens because LLMs generate statistically likely tokens — they don't "look up" facts in a database. If the training data had patterns that suggest a certain answer, the model may generate it even if it's false.</p>
+    <h4>Types of hallucination:</h4>
+    <ul>
+      <li><strong>Factual hallucination:</strong> Wrong facts stated confidently ("Einstein was born in 1889" — wrong, 1879)</li>
+      <li><strong>Schema hallucination:</strong> Made-up fields in JSON output that weren't in the schema</li>
+      <li><strong>Source hallucination:</strong> Citing a paper or URL that doesn't exist</li>
+      <li><strong>Context hallucination:</strong> Ignoring the retrieved context and making up an answer instead</li>
+    </ul>
+    <h4>How I detected them at Keywords Studios:</h4>
+    <ul>
+      <li>Cross-referenced every claim against provided context or known ground truth</li>
+      <li>Checked internal consistency — did the model contradict itself?</li>
+      <li>Traced CoT reasoning — flawed reasoning chain = likely hallucinated conclusion</li>
+      <li>Schema validation — unexpected fields or wrong types flagged immediately</li>
+    </ul>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Interview Q&A</span><h3>Day 2 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">When would you use temperature=0 vs temperature=0.7? <span class="arr">▶</span></div><div class="qa-ans">Temperature=0 for tasks requiring consistency and accuracy: LLM evaluation scoring, structured output extraction, factual QA, code generation, JSON parsing — anywhere you want the same input to always give the same output. Temperature=0.7 for tasks benefiting from variation: agentic research (explore different angles), creative writing, brainstorming. In my Prompt Benchmarker, I run 3 repetitions at temperature=0.3 to measure consistency — if a prompt produces wildly different outputs across runs, it's unreliable regardless of average quality.</div></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">How does your Keywords Studios work connect to RLHF? <span class="arr">▶</span></div><div class="qa-ans">Directly and concretely. RLHF requires human feedback signal — humans ranking or rating model outputs — to train the reward model. My work was exactly this: 650+ evaluations per month on structured rubrics covering accuracy, reasoning quality, instruction-following, and hallucination. The CoT documentation I wrote for every failure wasn't just quality control — it was structured annotation that the training team used to help the reward model understand not just what failed, but WHY it failed. My failure pattern analysis (identifying systematic schema adherence issues affecting ~12% of tasks) fed directly into prompt and training improvements for the next cycle.</div></div>
+</div>
+
+<!-- ══════════════════════════════════════ DAY 3 ══════════════════════════════════════ -->
+<div class="pg" id="pg-d3">
+  <div class="hero w1-hero">
+    <div class="hero-emoji">✍️</div>
+    <div class="hero-text">
+      <h2>Day 3 — Prompt Engineering</h2>
+      <p>Zero-shot · Few-shot · CoT · Role · Structured · ReAct · Optimization</p>
+    </div>
+    <div class="hero-week">Week 1 · Day 3</div>
+  </div>
+
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Simple Story — Imagine This!</div>
+    <p>Imagine you hired a new helper who is incredibly smart but doesn't know what you want unless you tell them clearly. If you say "do something" they're confused. But if you say "Please sort these 10 apples by color, put red ones left, green ones right, and put a label on each basket" — they do it perfectly.</p>
+    <p style="margin-top:.5rem"><strong>Prompt engineering is the skill of giving clear, smart instructions to an AI so it does exactly what you need.</strong> It's like being a great manager — your team (the AI) is capable, but your instructions determine the output quality.</p>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Strategy 1</span><h3>Zero-Shot Prompting</h3></div>
+  <div class="concept">
+    <div class="concept-title">💡 What it is</div>
+    <p>Give the task with no examples. The model relies entirely on what it learned during training. Fast and cheap, works for simple and clear tasks.</p>
+    <div class="code-label">Example</div>
+    <pre><span class="str">"Classify this review as POSITIVE or NEGATIVE:
+'The laptop battery died after 2 hours. Very disappointed.'"</span></pre>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Strategy 2</span><h3>Few-Shot Prompting</h3></div>
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Simple Story</div>
+    <p>You show your helper 3 examples of what you want done, then ask them to do the 4th one. After seeing the pattern, they know exactly what to do. <strong>That's few-shot!</strong></p>
+  </div>
+  <div class="concept">
+    <div class="concept-title">💡 What it is</div>
+    <p>Provide 2–5 examples of (input → output) before your actual query. The model learns the pattern from examples. Use when: output format is specific, task is ambiguous, or quality must be consistent.</p>
+    <div class="code-label">Example</div>
+    <pre><span class="str">"Review: 'Loved it! Works perfectly!' → Sentiment: POSITIVE
+Review: 'Broke after 2 days, horrible quality' → Sentiment: NEGATIVE
+Review: 'Decent product, nothing special' → Sentiment: NEUTRAL
+Review: 'Battery life is amazing, screen is gorgeous' → Sentiment:"</span></pre>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Strategy 3</span><h3>Chain-of-Thought (CoT)</h3></div>
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Simple Story</div>
+    <p>Imagine you ask your friend "What is 17 × 8?" If they just guess, they might get it wrong. But if you say "Think step by step first" — they go "17 × 8 = 17 × 4 × 2 = 68 × 2 = 136" and get it right. <strong>Making the AI "think out loud" before answering is CoT!</strong></p>
+  </div>
+  <div class="concept">
+    <div class="concept-title">💡 What it is</div>
+    <p>Add "Let's think step by step" or "Think through this carefully before answering." Forces the model to reason before concluding. Dramatically improves complex reasoning, math, and multi-step tasks.</p>
+    <div class="code-label">Zero-shot CoT (just add this phrase)</div>
+    <pre><span class="str">"A train leaves at 9am going 80km/h. Another leaves at 11am going 100km/h.
+When do they meet? Let's think step by step:"</span></pre>
+    <div class="code-label">Few-shot CoT (show example reasoning)</div>
+    <pre><span class="str">"Q: If I have 5 apples and give away 2, then buy 4 more, how many do I have?
+Reasoning: Start with 5. Give away 2 → 5-2=3. Buy 4 more → 3+4=7. Answer: 7
+
+Q: If I have 12 books and lend 5, then receive 3 back, how many do I have?
+Reasoning:"</span></pre>
+    <div class="remember">
+      <div class="remember-head">🔴 This is YOUR Core Work at Keywords Studios</div>
+      <p>When you used "CoT rubrics" to evaluate AI responses — you were checking if the AI's chain-of-thought was sound. A wrong final answer with correct reasoning gets scored differently than a wrong answer with flawed reasoning. That distinction is critical for training data quality.</p>
+    </div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Strategy 4</span><h3>Role-Based Prompting</h3></div>
+  <div class="concept">
+    <div class="concept-title">💡 What it is</div>
+    <p>Give the model a persona. Sets the tone, depth, and domain vocabulary of the response.</p>
+    <div class="code-label">Example</div>
+    <pre><span class="str">"You are a senior AI engineer with 10 years of LangChain experience.
+Code style: clean, production-ready, well-commented.
+Review this code and identify performance bottlenecks and bugs:"</span></pre>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Strategy 5</span><h3>Structured Output Prompting</h3></div>
+  <div class="concept">
+    <div class="concept-title">💡 What it is</div>
+    <p>Tell the model exactly what format to return. Critical when the output feeds into another program (like your evaluation pipeline or FastAPI response).</p>
+    <div class="code-label">Example — Force JSON output</div>
+    <pre><span class="str">"Extract information from this text. Return ONLY valid JSON — no markdown, no preamble, no explanation.
+
+Schema:
+{
+  "entity_name": string,
+  "entity_type": "person" | "organization" | "location",
+  "confidence": number between 0 and 1
+}
+
+Text: 'Elon Musk founded SpaceX in 2002.'"</span></pre>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Prompt Optimization</span><h3>Making Prompts Better</h3></div>
+  <div class="concept">
+    <div class="concept-title">💡 Golden Rules</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><strong>Be specific:</strong> "Summarize in 3 bullet points for a 10-year-old" is infinitely better than "Summarize this."</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Positive instructions win:</strong> "Return only JSON" beats "Don't return anything other than JSON." The brain (and the model) processes positive instructions better.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Use delimiters:</strong> Separate your instruction from the content using <code>###</code>, XML tags like <code>&lt;context&gt;</code>, or triple quotes <code>"""</code>. Prevents the model from confusing your instructions with the content.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Instructions first:</strong> Put your instructions before the content. The model pays more attention to the beginning.</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body"><strong>Treat prompts like code:</strong> Version control them, A/B test them, log what worked. This is literally what your Prompt Benchmarker does!</div></div>
+    </div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Interview Q&A</span><h3>Day 3 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">You designed 50+ prompt chains per week. Walk me through your process. <span class="arr">▶</span></div><div class="qa-ans"><strong>Step 1 — Task decomposition:</strong> Break the end goal into atomic sub-tasks. Each sub-task becomes one prompt in the chain. Never overload one prompt with multiple objectives. <strong>Step 2 — Output contract design:</strong> Define exactly what each prompt must output — format, fields, constraints. The output of prompt N is the input to prompt N+1, so contracts must be strict (JSON Schema). <strong>Step 3 — Failure mode mapping:</strong> What if step 2 fails? Build validation at each step, not just at the end. <strong>Step 4 — CoT injection:</strong> For reasoning-heavy steps, add "Think step by step before answering." <strong>Step 5 — Evaluate and iterate:</strong> Run the full chain against test cases. Score each step independently, then end-to-end. Fix the weakest step first, then re-test the whole chain.</div></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">Compare all 5 prompting strategies from your Prompt Benchmarker. <span class="arr">▶</span></div><div class="qa-ans"><strong>Zero-shot:</strong> No examples. Fast, cheap. Works for clear tasks, fails on ambiguous or complex ones. <strong>Few-shot:</strong> 2–5 examples. Best when output format is specific. Token-heavy. <strong>CoT:</strong> Forces step-by-step reasoning. Highest quality on complex tasks. Slower due to longer output. <strong>Role-based:</strong> Sets persona and expertise level. Affects tone, depth, vocabulary. Works well for specialized domains. <strong>Structured:</strong> Enforces exact output format. Best for downstream parsing and tool-callable interfaces. Needs explicit schema. In my benchmarker, CoT scored highest on complex reasoning tasks; structured prompting was most reliable for data extraction with 0.80+ consistency across all runs.</div></div>
+</div>
+
+<!-- ══════════════════════════════════════ DAY 4 ══════════════════════════════════════ -->
+<div class="pg" id="pg-d4">
+  <div class="hero w1-hero">
+    <div class="hero-emoji">🗂️</div>
+    <div class="hero-text">
+      <h2>Day 4 — Context Engineering</h2>
+      <p>Managing the context window · Budget · Priority ordering · Agent context</p>
+    </div>
+    <div class="hero-week">Week 1 · Day 4</div>
+  </div>
+
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Simple Story — Imagine This!</div>
+    <p>Imagine you have a backpack that can only hold 10 things. You're going on a trip and need to pack smart. A bad packer throws in 10 random things. A good packer thinks: "What do I REALLY need? What's most important? What can I leave behind?" They pack the 10 most useful things in the right order.</p>
+    <p style="margin-top:.5rem"><strong>Context engineering is being a smart packer for the AI's brain!</strong> The AI can only hold so many tokens at once (its backpack). Context engineering decides what goes in, in what order, and what gets left out.</p>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">💡 Context Engineering vs Prompt Engineering</div>
+    <table class="tbl">
+      <tr><th>Prompt Engineering</th><th>Context Engineering</th></tr>
+      <tr><td>How do I word this instruction?</td><td>What should even be IN this context window?</td></tr>
+      <tr><td>Focuses on instruction text quality</td><td>Focuses on everything: system prompt, history, retrieved docs, tool results, examples</td></tr>
+      <tr><td>Like writing a good message</td><td>Like deciding what ALL the messages in the conversation should be</td></tr>
+    </table>
+    <p><strong>Context engineering is a superset of prompt engineering.</strong> It controls the entire context window, not just one instruction.</p>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Rule 1</span><h3>Context Window Budget Management</h3></div>
+  <div class="concept">
+    <div class="concept-title">💡 What it means</div>
+    <ul>
+      <li><strong>Every token costs money and time</strong> — bloated context = slow + expensive responses</li>
+      <li><strong>Priority ordering:</strong> Most critical information goes FIRST (strong attention) or LAST (recency). Middle = danger zone (lost in the middle)</li>
+      <li><strong>Dynamic context selection:</strong> In agentic systems, only include tools/memory relevant to the current step — don't dump everything you know into every call</li>
+      <li><strong>Context compression:</strong> For long conversations, summarize old turns instead of keeping full history</li>
+    </ul>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Rule 2</span><h3>Context Engineering in RAG</h3></div>
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Simple Story</div>
+    <p>You're taking an open-book exam. You could bring all 20 textbooks — but that's heavy and slow to search. Instead, a smart student brings only the 5 most relevant chapters, bookmarked and organized. <strong>That's RAG context engineering!</strong></p>
+  </div>
+  <div class="concept">
+    <div class="concept-title">💡 Rules for RAG Context</div>
+    <ul>
+      <li>Don't stuff ALL retrieved chunks — re-rank and select only top K by relevance SCORE</li>
+      <li>Add metadata to each chunk: <code>[Source: pricing_guide.pdf, Page: 3, Date: 2024]</code> — helps the model cite and reason about where information came from</li>
+      <li>Structure context clearly with XML tags: <code>&lt;context&gt;...&lt;/context&gt;&lt;question&gt;...&lt;/question&gt;</code></li>
+      <li>Always include: "If the answer is not in the context, say 'I don't have that information.'" This is the anti-hallucination instruction.</li>
+    </ul>
+    <div class="analogy">
+      <div class="analogy-head">🟢 This is exactly your Agentic RAG project</div>
+      <p>Your self-correction loop was context engineering in action: if retrieved chunks had low confidence scores, you didn't inject them into the LLM context — you re-retrieved first. Only high-confidence, high-relevance chunks made it into the context. That's why you achieved ~30% reduction in irrelevant context.</p>
+    </div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Interview Q&A</span><h3>Day 4 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">How is context engineering different from prompt engineering? Give an example from your work. <span class="arr">▶</span></div><div class="qa-ans">Prompt engineering asks "how do I word this instruction?" Context engineering asks "what should even be in this context window?" It controls everything: system prompt, retrieved documents, conversation history, tool results, examples, and metadata — not just the instruction text. A concrete example from my Agentic RAG project: choosing which chunks to inject into the LLM's context was a context engineering decision. I used MMR retrieval + confidence thresholding to select only diverse, high-quality chunks. I placed the most relevant chunk first (avoiding the "lost in the middle" problem), added source metadata to each chunk, and included an explicit anti-hallucination instruction. The wording of the instruction was prompt engineering; all the decisions about what surrounded it were context engineering.</div></div>
+</div>
+
+<!-- ══════════════════════════════════════ DAY 5 ══════════════════════════════════════ -->
+<div class="pg" id="pg-d5">
+  <div class="hero w1-hero">
+    <div class="hero-emoji">📋</div>
+    <div class="hero-text">
+      <h2>Day 5 — Structured Outputs & Tool Calling</h2>
+      <p>JSON Schema · Pydantic · Function Calling · Tool Calling mechanics</p>
+    </div>
+    <div class="hero-week">Week 1 · Day 5</div>
+  </div>
+
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Simple Story — Imagine This!</div>
+    <p>Imagine you ask your friend to fill out a form. If you hand them a blank paper, they might write answers in random places and formats. But if you hand them a form with labeled boxes — Name: ___, Age: ___, City: ___ — they fill in exactly what you need. <strong>JSON Schema is that form for AI!</strong></p>
+    <p style="margin-top:.5rem">And <strong>Tool Calling</strong> is like giving the AI a phone and saying "If you need to look something up, call this number." The AI knows it CAN call the tool, decides WHEN to call it, but YOU actually make the call.</p>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Topic 1</span><h3>JSON Schema for Structured Outputs</h3></div>
+  <div class="concept">
+    <div class="concept-title">💡 What is JSON Schema?</div>
+    <p>A JSON Schema defines the exact structure a JSON response must follow — field names, data types, required fields, and allowed values.</p>
+    <div class="code-label">JSON Schema Example — Evaluation Result</div>
+    <pre>{
+  <span class="str">"type"</span>: <span class="str">"object"</span>,
+  <span class="str">"properties"</span>: {
+    <span class="str">"faithfulness"</span>: {
+      <span class="str">"type"</span>: <span class="str">"number"</span>,
+      <span class="str">"minimum"</span>: <span class="num">0</span>,
+      <span class="str">"maximum"</span>: <span class="num">1</span>,
+      <span class="str">"description"</span>: <span class="str">"How well the answer is grounded in context"</span>
+    },
+    <span class="str">"failure_type"</span>: {
+      <span class="str">"type"</span>: <span class="str">"string"</span>,
+      <span class="str">"enum"</span>: [<span class="str">"hallucination"</span>, <span class="str">"format"</span>, <span class="str">"scope"</span>, <span class="str">"reasoning"</span>, <span class="str">"none"</span>]
+    },
+    <span class="str">"reasoning"</span>: { <span class="str">"type"</span>: <span class="str">"string"</span> }
+  },
+  <span class="str">"required"</span>: [<span class="str">"faithfulness"</span>, <span class="str">"failure_type"</span>, <span class="str">"reasoning"</span>]
+}</pre>
+    <div class="remember">
+      <div class="remember-head">🔴 Why This Matters for Your Resume</div>
+      <p>At Keywords Studios, you "enforced schema-validated structured outputs using JSON Schema to ensure tool-callable interfaces met downstream integration requirements." That means: any JSON the AI produced had to pass schema validation before it was accepted — no missing fields, no wrong types, no invented fields.</p>
+    </div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Topic 2</span><h3>Tool Calling — The 4-Step Cycle</h3></div>
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Simple Story</div>
+    <p>Imagine the AI is a chef. The recipe says "if you need salt, ask your helper to bring it from the pantry." The chef doesn't go to the pantry themselves — they ASK, and the helper brings it. <strong>The AI decides WHAT tool to call and WHY. YOU (the code) actually run the tool and give the result back.</strong></p>
+  </div>
+  <div class="concept">
+    <div class="concept-title">💡 The 4-Step Tool Calling Cycle</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><strong>You define tools:</strong> Pass tool schemas (name, description, parameters) to the LLM along with the prompt.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Model decides:</strong> LLM returns a ToolCall object — specifying which tool to call and with what arguments. NOT a text response — a structured call.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Your code executes:</strong> You run the actual tool function with those arguments. The model is NOT executing anything — YOU are.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Return result:</strong> Pass the tool result back as a ToolMessage. The model uses it to generate the final answer or call another tool.</div></div>
+    </div>
+    <div class="analogy">
+      <div class="analogy-head">🟢 Why step 3 is critical for security</div>
+      <p>The AI never directly accesses your database, file system, or APIs. It only REQUESTS actions. Your code validates and executes them. This is why agentic systems can be secure — you control what actually runs.</p>
+    </div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Interview Q&A</span><h3>Day 5 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">Why did you use JSON Schema at Keywords Studios and what problems did it solve? <span class="arr">▶</span></div><div class="qa-ans">At Keywords Studios, AI responses needed to interface with downstream systems — other APIs, databases, and processing pipelines. If an AI returned JSON with a wrong field type (string instead of integer) or a missing required field, the downstream system would break. I enforced JSON Schema validation as a quality gate: every structured output was validated against the schema before being accepted. This caught: (1) schema hallucinations — invented fields not in the spec; (2) type violations — strings where numbers were expected; (3) enum violations — values outside the allowed set; (4) missing required fields. When I identified that ~12% of structured output tasks had type violations, I proposed using Pydantic validation (with_structured_output() in LangChain) rather than raw JSON parsing — the model is much less likely to produce type errors when using native function-calling structured output.</div></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">Explain tool calling. Who actually runs the tool — the model or your code? <span class="arr">▶</span></div><div class="qa-ans">Your code runs the tool — not the model. The model REQUESTS tool execution by returning a ToolCall object (not text) specifying the tool name and arguments. Your code intercepts this, executes the actual function, and passes the result back as a ToolMessage. The model then uses this result. This separation is important for: (1) Security — model can't directly access systems; your code validates inputs before executing; (2) Error handling — you can catch and handle tool errors before the model sees them; (3) Control — you can modify, filter, or log tool results before returning them to the model. In my Agentic RAG project, the Pinecone search was a tool — the LangGraph agent decided WHEN to search and with what query, but my Python code actually called the Pinecone API.</div></div>
+</div>
+
+<!-- ══════════════════════════════════════ DAY 6 ══════════════════════════════════════ -->
+<div class="pg" id="pg-d6">
+  <div class="hero w1-hero">
+    <div class="hero-emoji">🔌</div>
+    <div class="hero-text">
+      <h2>Day 6 — AI APIs</h2>
+      <p>OpenAI API · Gemini API · Hugging Face · When to use which</p>
+    </div>
+    <div class="hero-week">Week 1 · Day 6</div>
+  </div>
+
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Simple Story — Imagine This!</div>
+    <p>Think of AI models like different restaurants. OpenAI (GPT-4) is the fancy American restaurant — great food, predictable, slightly expensive. Gemini is the fusion restaurant — handles text, images, audio, everything mixed together. Hugging Face is the food market — thousands of options, you can cook yourself (free!), but you need to know what you're doing. <strong>APIs are the delivery apps that let you order from any of them.</strong></p>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">API 1</span><h3>OpenAI API</h3></div>
+  <div class="concept">
+    <div class="concept-title">💡 Key things to know</div>
+    <div class="code-label">Basic Chat Call</div>
+    <pre><span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+
+client = <span class="cls">OpenAI</span>()  <span class="cm"># reads OPENAI_API_KEY from env</span>
+response = client.chat.completions.<span class="fn">create</span>(
+    model=<span class="str">"gpt-4o"</span>,
+    messages=[
+        {<span class="str">"role"</span>: <span class="str">"system"</span>, <span class="str">"content"</span>: <span class="str">"You are a helpful assistant."</span>},
+        {<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: <span class="str">"Explain RAG in simple terms"</span>}
+    ],
+    temperature=<span class="num">0</span>,
+    max_tokens=<span class="num">500</span>
+)
+answer = response.choices[<span class="num">0</span>].message.content</pre>
+    <h4>Message roles:</h4>
+    <ul>
+      <li><strong>system:</strong> Sets the AI's behaviour for the whole conversation. Like giving a briefing before a meeting.</li>
+      <li><strong>user:</strong> What the human says each turn.</li>
+      <li><strong>assistant:</strong> What the model said previously (for multi-turn conversations).</li>
+    </ul>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">API 2</span><h3>Gemini API</h3></div>
+  <div class="concept">
+    <div class="concept-title">💡 Key things to know — You used this in ALL 3 projects</div>
+    <div class="code-label">Text Generation</div>
+    <pre><span class="kw">import</span> google.generativeai <span class="kw">as</span> genai
+
+genai.<span class="fn">configure</span>(api_key=<span class="str">"YOUR_GEMINI_KEY"</span>)
+model = genai.<span class="cls">GenerativeModel</span>(<span class="str">"gemini-1.5-pro"</span>)
+response = model.<span class="fn">generate_content</span>(<span class="str">"Explain vector embeddings simply"</span>)
+print(response.text)</pre>
+    <div class="code-label">Multimodal (Image + Text) — Used in Your Health App!</div>
+    <pre><span class="kw">import</span> PIL.Image
+<span class="kw">import</span> google.generativeai <span class="kw">as</span> genai
+
+model = genai.<span class="cls">GenerativeModel</span>(<span class="str">"gemini-1.5-pro"</span>)
+food_image = PIL.Image.<span class="fn">open</span>(<span class="str">"my_lunch.jpg"</span>)
+response = model.<span class="fn">generate_content</span>([
+    food_image,
+    <span class="str">"What food is this? Estimate total calories and list nutritional breakdown."</span>
+])
+print(response.text)
+<span class="cm"># Gemini can SEE the image AND reason about it — that's multimodal!</span></pre>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">API 3</span><h3>Hugging Face</h3></div>
+  <div class="concept">
+    <div class="concept-title">💡 Key things to know — Free, open-source models</div>
+    <div class="code-label">Local Embedding Model (free, no API cost)</div>
+    <pre><span class="kw">from</span> langchain_huggingface <span class="kw">import</span> HuggingFaceEmbeddings
+
+<span class="cm"># This runs locally on your machine — totally free!</span>
+embeddings = <span class="cls">HuggingFaceEmbeddings</span>(
+    model_name=<span class="str">"sentence-transformers/all-MiniLM-L6-v2"</span>
+)
+vector = embeddings.<span class="fn">embed_query</span>(<span class="str">"What is RAG?"</span>)
+<span class="cm"># Returns a list of 384 numbers representing the meaning of the text</span></pre>
+    <h4>When to use Hugging Face vs OpenAI vs Gemini:</h4>
+    <table class="tbl">
+      <tr><th>Use Case</th><th>Best Choice</th><th>Why</th></tr>
+      <tr><td>Production chatbot, complex reasoning</td><td>OpenAI GPT-4o / Gemini Pro</td><td>Best quality, reliable API</td></tr>
+      <tr><td>Multimodal (images, video, audio)</td><td>Gemini 1.5 Pro</td><td>Native multimodal support</td></tr>
+      <tr><td>Embeddings (cost-sensitive)</td><td>HuggingFace all-MiniLM</td><td>Free, runs locally, good quality</td></tr>
+      <tr><td>Private/sensitive data</td><td>HuggingFace local models</td><td>Data never leaves your machine</td></tr>
+    </table>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-pu">Interview Q&A</span><h3>Day 6 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">How did you compare OpenAI and Gemini in your LLM Evaluation Framework? <span class="arr">▶</span></div><div class="qa-ans">I ran both GPT-4o and Gemini 1.5 Pro on identical prompts with identical retrieved context — only the model differed. Methodology: (1) Same question set, same system prompt, same context chunks — controlled experiment. (2) RAGAS evaluation on both outputs: faithfulness, answer_relevancy, context_precision. (3) Consistency testing: each prompt ran 3 times, measured score variance. (4) Instruction adherence: did each model follow ALL constraints — format, length, scope? Findings: GPT-4o showed stronger instruction adherence and JSON schema compliance (more reliable structured outputs). Gemini 1.5 Pro showed better reasoning on complex multi-step tasks and stronger multimodal understanding. I achieved 0.85+ faithfulness across both models by using explicit anti-hallucination prompting and well-structured RAG retrieval.</div></div>
+</div>
+
+<!-- ══════════════════════════════════════ DAY 7 ══════════════════════════════════════ -->
+<div class="pg" id="pg-d7">
+  <div class="hero w1-hero">
+    <div class="hero-emoji">📝</div>
+    <div class="hero-text">
+      <h2>Day 7 — Week 1 Review</h2>
+      <p>All key concepts · Self-test · Common interview traps</p>
+    </div>
+    <div class="hero-week">Week 1 · Day 7</div>
+  </div>
+
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Week 1 in One Paragraph</div>
+    <p>This week you learned: <strong>LLMs</strong> are giant pattern-matchers trained on billions of words. They use <strong>Transformers</strong> with <strong>self-attention</strong> to understand context. Text is broken into <strong>tokens</strong> and the model can only see <strong>context_window</strong> worth of them at once. You control the randomness with <strong>temperature</strong> and <strong>top-p</strong>. <strong>Instruction-tuned models</strong> are trained with <strong>RLHF</strong> (your Keywords Studios work!) to follow instructions and avoid harm. <strong>Prompt engineering</strong> is giving smart instructions — zero-shot, few-shot, CoT, role, structured. <strong>Context engineering</strong> is managing everything in the context window smartly. <strong>JSON Schema</strong> enforces exact output formats. <strong>Tool calling</strong> lets AI request actions that YOUR code executes. And you can talk to models via the <strong>OpenAI, Gemini, or HuggingFace</strong> APIs.</p>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">📋 Quick Self-Test — Answer Without Looking</div>
+    <div class="chk" id="w1chk">
+      <label><input type="checkbox"><span>Explain self-attention using a real-world example in 3 sentences</span></label>
+      <label><input type="checkbox"><span>What is a token? How many characters ≈ 1 token?</span></label>
+      <label><input type="checkbox"><span>What does temperature=0 do vs temperature=1?</span></label>
+      <label><input type="checkbox"><span>What is RLHF and how does your Keywords Studios work connect to it?</span></label>
+      <label><input type="checkbox"><span>Write a CoT prompt for a math problem from memory</span></label>
+      <label><input type="checkbox"><span>What is the difference between prompt engineering and context engineering?</span></label>
+      <label><input type="checkbox"><span>What is the "lost in the middle" problem?</span></label>
+      <label><input type="checkbox"><span>Explain tool calling: who runs the tool — model or your code?</span></label>
+      <label><input type="checkbox"><span>What is a JSON Schema and why did you use it at Keywords Studios?</span></label>
+      <label><input type="checkbox"><span>When would you use HuggingFace embeddings over OpenAI embeddings?</span></label>
+    </div>
+  </div>
+
+  <div class="remember">
+    <div class="remember-head">🔴 Common Interview Traps — Week 1</div>
+    <ul>
+      <li><strong>Trap:</strong> "LLMs know facts like a database." <strong>Truth:</strong> No! LLMs pattern-match. They don't look things up — they predict likely tokens. That's why they hallucinate.</li>
+      <li><strong>Trap:</strong> "Bigger context window = no need for RAG." <strong>Truth:</strong> Cost, speed, and "lost in the middle" problem still make RAG valuable even with 1M context.</li>
+      <li><strong>Trap:</strong> "The AI runs the tool in tool calling." <strong>Truth:</strong> No! The model REQUESTS the tool, YOUR CODE runs it.</li>
+      <li><strong>Trap:</strong> "Temperature=0 is always best." <strong>Truth:</strong> Best for consistency/facts. Bad for creative or exploratory tasks.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ WEEK 2 DAYS ══════════════════════════════════════ -->
+<div class="pg" id="pg-d8">
+  <div class="hero w2-hero">
+    <div class="hero-emoji">⛓️</div>
+    <div class="hero-text">
+      <h2>Day 8 — LangChain & LCEL</h2>
+      <p>PromptTemplate · ChatPromptTemplate · LCEL pipe operator · Output parsers</p>
+    </div>
+    <div class="hero-week">Week 2 · Day 8</div>
+  </div>
+
+  <div class="explain">
+    <div class="explain-head"><span class="emoji">🧒</span> Simple Story — Imagine This!</div>
+    <p>Building an AI app without LangChain is like building a house brick by brick with your bare hands. LangChain gives you a whole construction kit — pre-made walls, doors, windows — that you just connect together. <strong>LCEL (LangChain Expression Language) is the connective glue</strong> — it uses the <code>|</code> pipe symbol (like water flowing through pipes) to connect components: prompt → AI model → output formatter. One after another, simple and clean.</p>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Topic 1</span><h3>LCEL — The Pipe Operator |</h3></div>
+  <div class="concept">
+    <div class="concept-title">💡 How it works</div>
+    <p>In LCEL, the <code>|</code> operator chains <strong>Runnable</strong> objects together. Every LangChain component (prompts, LLMs, parsers, retrievers) implements the Runnable interface — so they all work together with <code>|</code>.</p>
+    <div class="code-label">Full LCEL Chain — The Core Pattern</div>
+    <pre><span class="kw">from</span> langchain_core.prompts <span class="kw">import</span> ChatPromptTemplate
+<span class="kw">from</span> langchain_openai <span class="kw">import</span> ChatOpenAI
+<span class="kw">from</span> langchain_core.output_parsers <span class="kw">import</span> StrOutputParser
+
+<span class="cm"># Step 1: Define the prompt template</span>
+prompt = <span class="cls">ChatPromptTemplate</span>.from_messages([
+    (<span class="str">"system"</span>, <span class="str">"You are a helpful AI assistant. Be concise."</span>),
+    (<span class="str">"human"</span>, <span class="str">"{question}"</span>)   <span class="cm"># {question} is a variable</span>
+])
+
+<span class="cm"># Step 2: Choose your LLM</span>
+llm = <span class="cls">ChatOpenAI</span>(model=<span class="str">"gpt-4o"</span>, temperature=<span class="num">0</span>)
+
+<span class="cm"># Step 3: Parse the output to plain text</span>
+parser = <span class="cls">StrOutputParser</span>()
+
+<span class="cm"># Step 4: Chain them with | (LCEL magic!)</span>
+<span class="cm"># Data flows: prompt → llm → parser</span>
+chain = prompt | llm | parser
+
+<span class="cm"># Step 5: Run it</span>
+result = chain.<span class="fn">invoke</span>({<span class="str">"question"</span>: <span class="str">"What is RAG in simple terms?"</span>})
+print(result)  <span class="cm"># Plain string answer</span></pre>
+
+    <h4>Key Runnable methods (you MUST know these)</h4>
+    <table class="tbl">
+      <tr><th>Method</th><th>What it does</th><th>When to use</th></tr>
+      <tr><td>.invoke()</td><td>Single input → single output, waits for full response</td><td>Simple one-shot calls</td></tr>
+      <tr><td>.batch()</td><td>List of inputs → list of outputs, runs in parallel</td><td>Processing many items at once (like your eval framework!)</td></tr>
+      <tr><td>.stream()</td><td>Returns tokens as they generate (live output)</td><td>Chatbots, UI where you want streaming text</td></tr>
+      <tr><td>.ainvoke()</td><td>Async version of invoke</td><td>FastAPI endpoints (never block the event loop!)</td></tr>
+    </table>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Topic 2</span><h3>Prompt Templates</h3></div>
+  <div class="concept">
+    <div class="concept-title">💡 Three types to know</div>
+    <div class="code-label">1. Simple Template — Single Message</div>
+    <pre>prompt = <span class="cls">PromptTemplate</span>.from_template(<span class="str">"Summarize this in 3 bullets: {text}"</span>)</pre>
+    <div class="code-label">2. Chat Template — Multi-role Conversation</div>
+    <pre>prompt = <span class="cls">ChatPromptTemplate</span>.from_messages([
+    (<span class="str">"system"</span>, <span class="str">"You are an AI evaluation expert."</span>),
+    (<span class="str">"human"</span>, <span class="str">"Evaluate this response: {response}"</span>)
+])</pre>
+    <div class="code-label">3. With History — For Conversational RAG</div>
+    <pre><span class="kw">from</span> langchain_core.prompts <span class="kw">import</span> MessagesPlaceholder
+
+prompt = <span class="cls">ChatPromptTemplate</span>.from_messages([
+    (<span class="str">"system"</span>, <span class="str">"You are a helpful assistant."</span>),
+    <span class="cls">MessagesPlaceholder</span>(variable_name=<span class="str">"history"</span>),  <span class="cm"># inject chat history here</span>
+    (<span class="str">"human"</span>, <span class="str">"{input}"</span>)
+])</pre>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Interview Q&A</span><h3>Day 8 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">What is LCEL and why was it introduced? What was wrong with the old approach? <span class="arr">▶</span></div><div class="qa-ans">LCEL (LangChain Expression Language) is LangChain's declarative pipeline composition system using the | pipe operator. It was introduced to solve problems with the old class-based chains (LLMChain, SequentialChain): (1) Composability — old chains were class-heavy and hard to combine; | makes composition readable in one line; (2) Native streaming — LCEL chains stream by default with .stream(); old chains required significant extra work; (3) First-class async — .ainvoke() works on any chain without modification; (4) Parallel execution — RunnableParallel makes running chains in parallel trivial; (5) Consistent interface — every component has .invoke(), .batch(), .stream(), .ainvoke() regardless of what it is. I use LCEL in all three projects: the Prompt Benchmarker uses RunnableParallel to run 5 prompt strategies simultaneously; the Agentic RAG uses LCEL chains inside LangGraph nodes; the LLM Eval Framework uses .batch() to evaluate many responses efficiently.</div></div>
+</div>
+
+<!-- DAY 9 -->
+<div class="pg" id="pg-d9">
+  <div class="hero w2-hero"><div class="hero-emoji">🏗️</div><div class="hero-text"><h2>Day 9 — Structured Output & Memory</h2><p>with_structured_output · Pydantic · RunnableParallel · ConversationMemory</p></div><div class="hero-week">Week 2 · Day 9</div></div>
+
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story</div><p>Imagine ordering a pizza online. The website has a form: Size (small/medium/large), Toppings (checkboxes), Delivery time (time picker). You can't type random text — the form forces the right structure. <strong>with_structured_output() is that form for AI!</strong> The model can only return data in the exact structure you defined — no random text, no missing fields.</p><p style="margin-top:.5rem">And <strong>Memory</strong> is like the AI having a notepad where it writes down what you said earlier in the conversation, so it doesn't ask "what's your name?" again when you already told it.</p></div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Topic 1</span><h3>Structured Output with Pydantic</h3></div>
+  <div class="concept"><div class="concept-title">💡 The best way to get structured output</div>
+    <div class="code-label">Define your data structure with Pydantic</div>
+    <pre><span class="kw">from</span> pydantic <span class="kw">import</span> BaseModel, Field
+<span class="kw">from</span> langchain_openai <span class="kw">import</span> ChatOpenAI
+
+<span class="cm"># Define the EXACT structure you want</span>
+<span class="kw">class</span> <span class="cls">EvaluationResult</span>(BaseModel):
+    faithfulness: float = <span class="cls">Field</span>(
+        description=<span class="str">"Score 0-1 for how well answer is grounded in context"</span>,
+        ge=<span class="num">0</span>, le=<span class="num">1</span>  <span class="cm"># must be between 0 and 1</span>
+    )
+    failure_type: str = <span class="cls">Field</span>(
+        description=<span class="str">"Type of failure: hallucination, format, scope, reasoning, none"</span>
+    )
+    reasoning: str = <span class="cls">Field</span>(
+        description=<span class="str">"Explanation of why this score was given"</span>
+    )
+
+<span class="cm"># Bind the structure to the LLM</span>
+llm = <span class="cls">ChatOpenAI</span>(model=<span class="str">"gpt-4o"</span>)
+structured_llm = llm.<span class="fn">with_structured_output</span>(<span class="cls">EvaluationResult</span>)
+
+<span class="cm"># Use it — returns EvaluationResult object, not raw text!</span>
+result = structured_llm.<span class="fn">invoke</span>(<span class="str">"Evaluate: The model said Paris is in Germany."</span>)
+print(result.faithfulness)   <span class="cm"># 0.0</span>
+print(result.failure_type)   <span class="cm"># "hallucination"</span>
+print(result.reasoning)      <span class="cm"># "Paris is in France, not Germany..."</span></pre>
+    <div class="remember"><div class="remember-head">🔴 This is how your LLM Eval Framework works!</div><p>Your evaluation framework uses this exact pattern: define EvaluationResult with Pydantic, use with_structured_output(), and every evaluation returns a typed Python object — not messy text that needs parsing. That's why you got reliable, parseable JSON reports.</p></div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Topic 2</span><h3>RunnableParallel — Run Multiple Chains at Once</h3></div>
+  <div class="concept"><div class="concept-title">💡 Used in your Prompt Benchmarker to run 5 strategies simultaneously!</div>
+    <div class="code-label">Running 5 prompt strategies in parallel</div>
+    <pre><span class="kw">from</span> langchain_core.runnables <span class="kw">import</span> RunnableParallel
+
+<span class="cm"># All 5 chains run at the SAME TIME — not one after another</span>
+benchmarker = <span class="cls">RunnableParallel</span>({
+    <span class="str">"zero_shot"</span>: zero_shot_chain,
+    <span class="str">"few_shot"</span>: few_shot_chain,
+    <span class="str">"cot"</span>: cot_chain,
+    <span class="str">"role_based"</span>: role_chain,
+    <span class="str">"structured"</span>: structured_chain,
+})
+
+results = benchmarker.<span class="fn">invoke</span>({<span class="str">"task"</span>: <span class="str">"Summarize this document..."</span>})
+<span class="cm"># results = {"zero_shot": "...", "few_shot": "...", "cot": "...", ...}</span>
+<span class="cm"># All 5 responses ready at once — much faster than running sequentially!</span></pre>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Interview Q&A</span><h3>Day 9 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">What are the 3 ways to get structured output from an LLM? Which is most reliable? <span class="arr">▶</span></div><div class="qa-ans">Three approaches in order of reliability: (1) <strong>with_structured_output() with Pydantic</strong> (most reliable) — uses the model's native function-calling capability. Returns a typed Python object, not text. No parsing needed. Type validation happens automatically. (2) <strong>JSON mode</strong> — pass response_format={"type": "json_object"} to OpenAI API. Forces valid JSON but doesn't enforce your specific schema — the model might include wrong fields or types. (3) <strong>Output parsers in prompt</strong> — inject format instructions into the prompt, parse the response text with JsonOutputParser or PydanticOutputParser. Least reliable — the model might add markdown ```json fences or preamble text that breaks parsing. In my LLM Evaluation Framework and Agentic RAG project, I exclusively use with_structured_output() with Pydantic — it's the only approach that gives you type-safe, schema-validated objects without fragile text parsing.</div></div>
+</div>
+
+<!-- DAY 10 -->
+<div class="pg" id="pg-d10">
+  <div class="hero w2-hero"><div class="hero-emoji">🤖</div><div class="hero-text"><h2>Day 10 — Tool Calling & Agents</h2><p>@tool decorator · bind_tools() · AgentExecutor · create_react_agent</p></div><div class="hero-week">Week 2 · Day 10</div></div>
+
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story</div><p>Imagine a very smart detective (the AI agent). The detective can think about a case, decide to search for fingerprints (call a tool), see what they find (observe result), think again, decide to interview a witness (another tool), and so on — until they solve the case. <strong>An AI agent is a detective that keeps thinking and acting until the task is done!</strong></p><p style="margin-top:.5rem">The detective doesn't do the lab work themselves — they tell the lab technician (your code) what to test, and the technician gives back the results. That's tool calling.</p></div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Topic 1</span><h3>Creating Tools with @tool</h3></div>
+  <div class="concept"><div class="concept-title">💡 The @tool decorator</div>
+    <div class="code-label">Define tools the agent can use</div>
+    <pre><span class="kw">from</span> langchain_core.tools <span class="kw">import</span> tool
+
+<span class="dec">@tool</span>
+<span class="kw">def</span> <span class="fn">search_knowledge_base</span>(query: str) -> str:
+    <span class="str">"""Search the internal knowledge base for relevant information.
+    Use this when the user asks about specific facts, policies, or data.
+    Input: search query string.
+    Output: relevant text passages."""</span>
+    <span class="cm"># This is where your actual Pinecone search happens</span>
+    results = vectorstore.<span class="fn">similarity_search</span>(query, k=<span class="num">5</span>)
+    <span class="kw">return</span> <span class="str">"\n"</span>.<span class="fn">join</span>([doc.page_content <span class="kw">for</span> doc <span class="kw">in</span> results])
+
+<span class="dec">@tool</span>
+<span class="kw">def</span> <span class="fn">calculate</span>(expression: str) -> str:
+    <span class="str">"""Evaluate a mathematical expression. Input: math expression as string."""</span>
+    <span class="kw">try</span>:
+        result = <span class="fn">eval</span>(expression)  <span class="cm"># in production: use safer math parser</span>
+        <span class="kw">return</span> str(result)
+    <span class="kw">except</span>:
+        <span class="kw">return</span> <span class="str">"Error: invalid expression"</span>
+
+<span class="cm"># Bind tools to the LLM</span>
+llm_with_tools = llm.<span class="fn">bind_tools</span>([search_knowledge_base, calculate])</pre>
+    <div class="remember"><div class="remember-head">🔴 The docstring is the tool description the model reads!</div><p>The LLM reads your function's docstring to decide WHEN and HOW to use the tool. Write clear, specific docstrings — they're essentially prompts for tool selection. Bad docstring = model calls the wrong tool or doesn't use it when it should.</p></div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Topic 2</span><h3>The ReAct Loop — Think → Act → Observe</h3></div>
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story</div><p>ReAct stands for Reason + Act. The agent runs in a loop: <br>🤔 <strong>Think:</strong> "I need to find when the policy was updated" → <br>🔧 <strong>Act:</strong> Call search_knowledge_base("policy update date") → <br>👁️ <strong>Observe:</strong> "The policy was updated on March 15, 2024" → <br>🤔 <strong>Think:</strong> "Now I have the date, I can answer" → <br>✅ <strong>Final Answer:</strong> "The policy was last updated March 15, 2024."</p></div>
+  <div class="concept"><div class="concept-title">💡 Code</div>
+    <pre><span class="kw">from</span> langchain.agents <span class="kw">import</span> create_react_agent, AgentExecutor
+<span class="kw">from</span> langchain_core.prompts <span class="kw">import</span> ChatPromptTemplate
+
+<span class="cm"># The ReAct prompt tells the agent HOW to think</span>
+react_prompt = <span class="cls">ChatPromptTemplate</span>.from_messages([
+    (<span class="str">"system"</span>, <span class="str">"""You are a helpful assistant with access to tools.
+Think step by step. Use tools when you need information.
+Always reason before acting."""</span>),
+    (<span class="str">"human"</span>, <span class="str">"{input}"</span>),
+    (<span class="str">"placeholder"</span>, <span class="str">"{agent_scratchpad}"</span>)  <span class="cm"># stores tool call history</span>
+])
+
+agent = <span class="fn">create_react_agent</span>(llm, tools=[search_knowledge_base, calculate], prompt=react_prompt)
+executor = <span class="cls">AgentExecutor</span>(agent=agent, tools=[search_knowledge_base, calculate], verbose=<span class="kw">True</span>)
+result = executor.<span class="fn">invoke</span>({<span class="str">"input"</span>: <span class="str">"What is the refund policy and how long is the window?"</span>})</pre>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Interview Q&A</span><h3>Day 10 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">What is an AI agent? How is it different from a simple LLM chain? <span class="arr">▶</span></div><div class="qa-ans">A simple LLM chain follows a FIXED sequence: prompt → model → parser → done. The flow never changes. An AI agent is DYNAMIC: it decides what to do at each step based on what it has learned so far. It can: use tools, observe results, decide to use another tool, loop back, and only stop when it has a good final answer. The key difference is decision-making: a chain is a recipe you follow exactly; an agent is a chef who improvises based on what ingredients are available. In my Agentic RAG project, the self-correction loop is agent-like behavior: the system observes retrieval confidence, decides whether to re-retrieve or proceed to generation, observes faithfulness score, and decides whether to accept or retry — all dynamically based on intermediate results.</div></div>
+</div>
+
+<!-- DAY 11 -->
+<div class="pg" id="pg-d11">
+  <div class="hero w2-hero"><div class="hero-emoji">🗺️</div><div class="hero-text"><h2>Day 11 — LangGraph Basics</h2><p>StateGraph · Nodes · Edges · Conditional routing · TypedDict state</p></div><div class="hero-week">Week 2 · Day 11</div></div>
+
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story — Imagine This!</div><p>Imagine a water park with different slides and pools. You start at the entrance (START). You go to the first slide. At the bottom you choose: "Am I having fun? Yes → Go to the big pool. No → Go to the kiddie pool." In the pool you make another choice. You keep choosing until you reach the exit (END).</p><p style="margin-top:.5rem"><strong>LangGraph is a water park for AI!</strong> Each slide/pool is a <strong>Node</strong> (a function that does something). The choices at each point are <strong>Edges</strong> (connections). The branching choices are <strong>Conditional Edges</strong>. The shared "what do I know so far" info is the <strong>State</strong>.</p></div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Topic 1</span><h3>Building a LangGraph</h3></div>
+  <div class="concept"><div class="concept-title">💡 Step by step — YOUR Agentic RAG pattern</div>
+    <div class="code-label">Full LangGraph Example — Agentic RAG Self-Correction</div>
+    <pre><span class="kw">from</span> langgraph.graph <span class="kw">import</span> StateGraph, END
+<span class="kw">from</span> typing <span class="kw">import</span> TypedDict, Annotated
+<span class="kw">import</span> operator
+
+<span class="cm"># STEP 1: Define the State — this is the shared "memory" of the graph</span>
+<span class="cm"># Every node can read it; nodes update it with their outputs</span>
+<span class="kw">class</span> <span class="cls">RAGState</span>(TypedDict):
+    question: str              <span class="cm"># the user's question</span>
+    documents: list            <span class="cm"># retrieved chunks</span>
+    confidence: float          <span class="cm"># retrieval confidence score</span>
+    answer: str                <span class="cm"># generated answer</span>
+    faithfulness: float        <span class="cm"># RAGAS faithfulness score</span>
+    attempts: int              <span class="cm"># how many retrieval tries so far</span>
+    messages: Annotated[list, operator.add]  <span class="cm"># append-only log</span>
+
+<span class="cm"># STEP 2: Define Nodes — each is a regular Python function</span>
+<span class="kw">def</span> <span class="fn">retrieve_node</span>(state: <span class="cls">RAGState</span>) -> dict:
+    docs = vectorstore.<span class="fn">max_marginal_relevance_search</span>(state[<span class="str">"question"</span>], k=<span class="num">5</span>)
+    avg_score = <span class="fn">sum</span>([d.metadata.get(<span class="str">"score"</span>, <span class="num">0</span>) <span class="kw">for</span> d <span class="kw">in</span> docs]) / <span class="fn">len</span>(docs)
+    <span class="kw">return</span> {<span class="str">"documents"</span>: docs, <span class="str">"confidence"</span>: avg_score, <span class="str">"attempts"</span>: state[<span class="str">"attempts"</span>] + <span class="num">1</span>}
+
+<span class="kw">def</span> <span class="fn">generate_node</span>(state: <span class="cls">RAGState</span>) -> dict:
+    context = <span class="str">"\n\n"</span>.<span class="fn">join</span>([d.page_content <span class="kw">for</span> d <span class="kw">in</span> state[<span class="str">"documents"</span>]])
+    answer = llm.<span class="fn">invoke</span>(f<span class="str">"Context: {context}\nQuestion: {state['question']}"</span>)
+    <span class="kw">return</span> {<span class="str">"answer"</span>: answer.content}
+
+<span class="cm"># STEP 3: Routing functions — these decide which node to go to NEXT</span>
+<span class="kw">def</span> <span class="fn">route_after_retrieval</span>(state: <span class="cls">RAGState</span>) -> str:
+    <span class="kw">if</span> state[<span class="str">"attempts"</span>] >= <span class="num">3</span>:
+        <span class="kw">return</span> <span class="str">"generate"</span>              <span class="cm"># give up retrying, generate with what we have</span>
+    <span class="kw">if</span> state[<span class="str">"confidence"</span>] >= <span class="num">0.75</span>:
+        <span class="kw">return</span> <span class="str">"generate"</span>              <span class="cm"># confident enough → generate</span>
+    <span class="kw">return</span> <span class="str">"retrieve"</span>                 <span class="cm"># low confidence → try again</span>
+
+<span class="cm"># STEP 4: Build the graph</span>
+builder = <span class="cls">StateGraph</span>(<span class="cls">RAGState</span>)
+builder.<span class="fn">add_node</span>(<span class="str">"retrieve"</span>, retrieve_node)
+builder.<span class="fn">add_node</span>(<span class="str">"generate"</span>, generate_node)
+
+builder.<span class="fn">set_entry_point</span>(<span class="str">"retrieve"</span>)
+builder.<span class="fn">add_conditional_edges</span>(<span class="str">"retrieve"</span>, route_after_retrieval)
+builder.<span class="fn">add_edge</span>(<span class="str">"generate"</span>, END)
+
+graph = builder.<span class="fn">compile</span>()</pre>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Interview Q&A</span><h3>Day 11 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">What is LangGraph? Why use it instead of AgentExecutor? <span class="arr">▶</span></div><div class="qa-ans">LangGraph is a stateful graph orchestration framework for building AI agents and multi-agent systems. You define nodes (Python functions) and edges (fixed or conditional connections), and LangGraph manages the execution flow and shared state. Why use it over AgentExecutor: (1) Multi-agent support — AgentExecutor handles one agent; LangGraph handles networks of agents with arbitrary routing; (2) Custom control flow — conditional edges let you implement complex branching (self-correction loops, retry logic) that AgentExecutor can't express; (3) Human-in-the-loop — LangGraph supports interrupt_before to pause execution and wait for human input; (4) Checkpointing — save state at any point and resume; (5) Full streaming — stream output from any node. I chose LangGraph for my Agentic RAG project specifically because the self-correction loop (retrieve → assess confidence → re-retrieve if low → generate → grade → re-retrieve if low faithfulness) requires conditional branching and loop-back that AgentExecutor cannot support.</div></div>
+</div>
+
+<!-- DAY 12 -->
+<div class="pg" id="pg-d12">
+  <div class="hero w2-hero"><div class="hero-emoji">👥</div><div class="hero-text"><h2>Day 12 — Multi-Agent Systems</h2><p>Supervisor pattern · Agent handoff · Short-term vs long-term memory · HITL</p></div><div class="hero-week">Week 2 · Day 12</div></div>
+
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story</div><p>Imagine a restaurant kitchen. The <strong>head chef (supervisor)</strong> receives the order and decides: "Table 5 wants pasta — Chef A, make the pasta. Table 5 also wants salad — Chef B, make the salad." Each chef specializes in one thing. The head chef coordinates. The food arrives together.<br><strong>Multi-agent systems work the same way!</strong> One supervisor agent routes tasks to specialist agents. Each agent is REALLY good at their one job.</p></div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Topic 1</span><h3>Multi-Agent Patterns</h3></div>
+  <div class="concept"><div class="concept-title">💡 The patterns you need to know</div>
+    <table class="tbl">
+      <tr><th>Pattern</th><th>How it works</th><th>Your example</th></tr>
+      <tr><td>Supervisor</td><td>One orchestrator routes tasks to specialist agents</td><td>Supervisor routes to: Researcher, Critic, Writer</td></tr>
+      <tr><td>Sequential Pipeline</td><td>Agent A's output → Agent B's input → Agent C's input</td><td>Your Multi-Agent Research Assistant project</td></tr>
+      <tr><td>Peer (Network)</td><td>Agents communicate as equals, each contributing</td><td>Debate agents that argue different positions</td></tr>
+      <tr><td>Hierarchical</td><td>Manager → sub-managers → worker agents</td><td>Complex research with sub-teams</td></tr>
+    </table>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Topic 2</span><h3>Memory in Agents</h3></div>
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story</div><p><strong>Short-term memory</strong> = sticky notes on your desk right now. You can see them during this conversation but they're gone tomorrow. <strong>Long-term memory</strong> = your actual notebook you keep over months. You can look things up from weeks ago.</p></div>
+  <div class="concept"><div class="concept-title">💡 Types of Agent Memory</div>
+    <ul>
+      <li><strong>Short-term (in-context):</strong> The conversation history stored in the LangGraph state — messages list. Gone when session ends. Fast but limited by context window.</li>
+      <li><strong>Long-term (external store):</strong> Vector store or database that persists across sessions. The agent can retrieve past conversations, learned facts, user preferences. Survives server restarts.</li>
+      <li><strong>Entity memory:</strong> Tracks key facts about specific people/objects mentioned: {user: {name: "Dileep", role: "AI Engineer", preferences: [...]}}</li>
+    </ul>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Topic 3</span><h3>Human-in-the-Loop (HITL)</h3></div>
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story</div><p>Imagine a robot that's about to send an important email on your behalf. Before it presses "Send," it stops, shows you the draft, and asks "Is this okay?" You say yes — it sends. You say no — it rewrites. <strong>That checkpoint where the robot waits for you is Human-in-the-Loop!</strong></p></div>
+  <div class="concept"><div class="concept-title">💡 Why HITL Matters for Agentic Systems</div>
+    <p>Without HITL, agents can make irreversible mistakes — sending emails, deleting files, making purchases. HITL adds a human checkpoint before dangerous or irreversible actions.</p>
+    <div class="code-label">LangGraph HITL with interrupt_before</div>
+    <pre>graph = builder.<span class="fn">compile</span>(
+    interrupt_before=[<span class="str">"send_email_node"</span>]  <span class="cm"># pause BEFORE this node</span>
+)
+<span class="cm"># Graph pauses here — waits for human input</span>
+<span class="cm"># Human reviews → approves → graph.invoke(None) to continue</span>
+<span class="cm"># Or human rejects → send new instruction to change the email</span></pre>
+    <div class="remember"><div class="remember-head">🔴 Connect to Your Keywords Studios Work</div><p>Your evaluation workflow AT Keywords Studios was essentially human-in-the-loop for model training. The AI generated outputs → you reviewed them (HITL checkpoint) → your feedback went back to train the model. You were the human in the loop that kept the AI aligned with quality standards.</p></div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Interview Q&A</span><h3>Day 12 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">Explain your Multi-Agent Research Assistant architecture in detail. <span class="arr">▶</span></div><div class="qa-ans">My Multi-Agent Research Assistant uses a sequential pipeline pattern with 4 specialized agents orchestrated by LangGraph: (1) <strong>Planner agent</strong> — takes the research question and decomposes it into 3–5 targeted sub-questions. Uses GPT-4o with a structured output prompt. (2) <strong>Researcher agent</strong> — takes each sub-question and executes tool calls (web search via a search tool) to find relevant information. Has short-term memory via the LangGraph state — can see what the planner produced. (3) <strong>Critic agent</strong> — evaluates the research quality on dimensions: completeness, source reliability, evidence strength. Returns a quality score. If score below 0.8 → LangGraph routes back to Researcher via conditional edge (self-correction loop). If 0.8+ → routes to Writer. (4) <strong>Writer agent</strong> — synthesizes all research into a structured report with sections: summary, key findings, evidence, confidence level. UI: Streamlit calls FastAPI endpoint, displays streaming output. State includes: original question, sub-questions, research for each, critic feedback, final report.</div></div>
+</div>
+
+<!-- DAY 13 -->
+<div class="pg" id="pg-d13">
+  <div class="hero w2-hero"><div class="hero-emoji">🔍</div><div class="hero-text"><h2>Day 13 — LangSmith & Streaming</h2><p>LangSmith tracing · Evaluation datasets · Checkpointing · Streaming output</p></div><div class="hero-week">Week 2 · Day 13</div></div>
+
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story</div><p>Imagine your AI agent is a pilot flying a plane. <strong>LangSmith is the black box recorder</strong> — it records every decision the pilot makes, every button pressed, every sensor reading, every moment in time. When something goes wrong, you open the black box and see EXACTLY what happened at each step. Without it, you just know "the plane crashed" but not why.</p><p style="margin-top:.5rem"><strong>Streaming</strong> is like a live TV broadcast instead of a recorded show — you see words appearing one by one as the model generates them, instead of waiting for the whole response.</p></div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Topic 1</span><h3>LangSmith — Observability Made Simple</h3></div>
+  <div class="concept"><div class="concept-title">💡 Setup is 3 lines — all runs auto-log after that</div>
+    <div class="code-label">Setup (in your .env file)</div>
+    <pre>LANGCHAIN_TRACING_V2=true
+LANGCHAIN_API_KEY=your-langsmith-key
+LANGCHAIN_PROJECT=agentic-rag-v2
+<span class="cm"># That's it! Every LangChain/LangGraph run now logs to LangSmith automatically</span>
+<span class="cm"># No code changes needed in your chains or agents</span></pre>
+    <h4>What LangSmith captures for every run:</h4>
+    <ul>
+      <li>Full execution trace — every node/step in order with timing</li>
+      <li>Exact prompt sent to LLM (what you actually sent, not just the template)</li>
+      <li>Raw model response before parsing</li>
+      <li>Every tool call: which tool, what arguments, what it returned</li>
+      <li>Latency at each step — instantly see which step is slow</li>
+      <li>Token count and estimated cost per run</li>
+      <li>Errors with full stack trace</li>
+    </ul>
+    <div class="analogy"><div class="analogy-head">🟢 This is YOUR Agentic RAG's "execution trace logging"</div><p>In your FastAPI endpoint, you return an <code>execution_trace</code> field in the JSON response. LangSmith is the production-grade version of this — every decision in the self-correction loop is visible: retrieval attempt 1 (confidence 0.62 → re-retrieve), retrieval attempt 2 (confidence 0.81 → generate), faithfulness check (0.88 → accept). Without observability, debugging why the agent re-retrieved 3 times is impossible.</p></div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Topic 2</span><h3>Streaming — Words Appearing Live</h3></div>
+  <div class="concept"><div class="concept-title">💡 Why streaming matters in production</div>
+    <div class="code-label">Streaming with LCEL</div>
+    <pre><span class="cm"># Without streaming — user waits 10 seconds, then sees full response</span>
+result = chain.<span class="fn">invoke</span>({<span class="str">"question"</span>: <span class="str">"..."</span>})
+print(result)  <span class="cm"># appears all at once after 10s</span>
+
+<span class="cm"># WITH streaming — user sees words appearing live</span>
+<span class="kw">for</span> token <span class="kw">in</span> chain.<span class="fn">stream</span>({<span class="str">"question"</span>: <span class="str">"..."</span>}):
+    print(token, end=<span class="str">""</span>, flush=<span class="kw">True</span>)  <span class="cm"># each word appears as generated</span>
+
+<span class="cm"># In FastAPI with Streamlit — stream to the browser</span>
+<span class="kw">from</span> fastapi.responses <span class="kw">import</span> StreamingResponse
+
+<span class="dec">@app.get</span>(<span class="str">"/stream"</span>)
+<span class="kw">async def</span> <span class="fn">stream_answer</span>(question: str):
+    <span class="kw">async def</span> <span class="fn">generate</span>():
+        <span class="kw">async for</span> chunk <span class="kw">in</span> chain.<span class="fn">astream</span>({<span class="str">"question"</span>: question}):
+            <span class="kw">yield</span> chunk
+    <span class="kw">return</span> <span class="cls">StreamingResponse</span>(<span class="fn">generate</span>(), media_type=<span class="str">"text/plain"</span>)</pre>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-gn">Interview Q&A</span><h3>Day 13 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">How would you debug a LangGraph agent that's producing wrong answers? <span class="arr">▶</span></div><div class="qa-ans">Systematic debugging with LangSmith: Step 1 — Find the failing run in LangSmith. Look at the full trace — every node with its input and output. Identify the first node where output diverges from expected. Step 2 — Isolate that node. Run it independently with the same input. Is it reproducible? Step 3 — Classify the failure: (a) Wrong retrieval → tune retriever (MMR threshold, metadata filter, query reformulation); (b) Good retrieval + wrong generation → fix prompt, add CoT, check if relevant context is first in the context; (c) Good generation + wrong routing → debug conditional edge logic — print the state at routing decision; (d) Hallucination → check RAGAS faithfulness score, add grounding instruction "answer ONLY from context." Step 4 — Add that failing example as a test case in LangSmith's evaluation dataset. Run future changes against it to catch regressions. This is exactly the workflow I built in my LLM Evaluation Framework — systematic failure capture and regression prevention.</div></div>
+</div>
+
+<!-- DAY 14 -->
+<div class="pg" id="pg-d14">
+  <div class="hero w2-hero"><div class="hero-emoji">📝</div><div class="hero-text"><h2>Day 14 — Week 2 Review</h2><p>LangChain · LCEL · Agents · LangGraph · Multi-Agent · LangSmith</p></div><div class="hero-week">Week 2 · Day 14</div></div>
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Week 2 in One Paragraph</div><p>This week you learned: <strong>LangChain</strong> is your AI construction kit. <strong>LCEL</strong> chains components with the <code>|</code> pipe — prompt | llm | parser. <strong>Pydantic + with_structured_output()</strong> gives you type-safe structured outputs. <strong>RunnableParallel</strong> runs multiple chains at once (like your Prompt Benchmarker!). <strong>@tool</strong> defines tools agents can use; <strong>bind_tools()</strong> gives those tools to the LLM. <strong>AgentExecutor</strong> runs a single ReAct agent loop. <strong>LangGraph StateGraph</strong> builds complex multi-step agents with conditional routing (your Agentic RAG self-correction!). <strong>Multi-agent systems</strong> coordinate specialist agents — planner, researcher, critic, writer. <strong>HITL</strong> adds human checkpoints before dangerous actions. <strong>LangSmith</strong> is your black box recorder for debugging everything.</p></div>
+  <div class="concept"><div class="concept-title">📋 Quick Self-Test — Answer Without Looking</div>
+    <div class="chk">
+      <label><input type="checkbox"><span>Write a basic LCEL chain from memory (prompt | llm | parser)</span></label>
+      <label><input type="checkbox"><span>What does .batch() do vs .invoke()? When would you use each?</span></label>
+      <label><input type="checkbox"><span>What is with_structured_output() and why is it more reliable than JSON parsing?</span></label>
+      <label><input type="checkbox"><span>Explain the 4-step tool calling cycle</span></label>
+      <label><input type="checkbox"><span>What is a LangGraph State? What does Annotated[list, operator.add] mean?</span></label>
+      <label><input type="checkbox"><span>What is a conditional edge in LangGraph? Give an example from your project</span></label>
+      <label><input type="checkbox"><span>Explain your Multi-Agent Research Assistant architecture in 2 minutes</span></label>
+      <label><input type="checkbox"><span>What is human-in-the-loop and when should you use it?</span></label>
+      <label><input type="checkbox"><span>What does LangSmith capture automatically when you set the env vars?</span></label>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ WEEK 3 DAYS ══════════════════════════════════════ -->
+<!-- DAY 15 -->
+<div class="pg" id="pg-d15">
+  <div class="hero w3-hero"><div class="hero-emoji">📚</div><div class="hero-text"><h2>Day 15 — RAG Pipeline</h2><p>Load → Split → Embed → Store → Retrieve → Augment → Generate</p></div><div class="hero-week">Week 3 · Day 15</div></div>
+
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story — Imagine This!</div><p>Imagine you're a librarian. A student asks you a question. Instead of guessing the answer, you: 1) Search for relevant books in the library 2) Open to the right pages 3) Read the relevant paragraphs 4) Answer the student using only what you just read.</p><p style="margin-top:.5rem"><strong>RAG (Retrieval-Augmented Generation) is an AI librarian!</strong> Instead of making things up (hallucinating), it FINDS the right information first, then uses that information to give a grounded, accurate answer. RAG = Find First, Answer Second.</p></div>
+
+  <div class="sec-head"><span class="day-badge p-or">The Full Pipeline</span><h3>RAG Step by Step</h3></div>
+  <div class="concept"><div class="concept-title">💡 Every step your RAG-Based Knowledge Assistant does</div>
+    <div class="steps">
+      <div class="step"><div class="step-num" style="background:var(--w3)">1</div><div class="step-body"><strong>Load Documents:</strong> Read PDF/text files using Document Loaders. Extracts raw text + metadata (filename, page number).</div></div>
+      <div class="step"><div class="step-num" style="background:var(--w3)">2</div><div class="step-body"><strong>Split into Chunks:</strong> Break large documents into smaller pieces (chunks). You can't feed an entire 100-page PDF to the LLM at once!</div></div>
+      <div class="step"><div class="step-num" style="background:var(--w3)">3</div><div class="step-body"><strong>Embed Chunks:</strong> Convert each chunk's text into a vector (list of numbers that captures meaning). "Playing football" and "soccer game" would have similar vectors.</div></div>
+      <div class="step"><div class="step-num" style="background:var(--w3)">4</div><div class="step-body"><strong>Store in Vector DB:</strong> Save all chunk vectors to Pinecone/FAISS/ChromaDB. Now you can search by meaning!</div></div>
+      <div class="step"><div class="step-num" style="background:var(--w3)">5</div><div class="step-body"><strong>Retrieve:</strong> When a user asks a question, embed the question too, then find chunks whose vectors are CLOSEST to the question's vector.</div></div>
+      <div class="step"><div class="step-num" style="background:var(--w3)">6</div><div class="step-body"><strong>Augment Prompt:</strong> Inject retrieved chunks into the LLM prompt: "Here is context: [chunks]. Answer this question using ONLY this context: [question]"</div></div>
+      <div class="step"><div class="step-num" style="background:var(--w3)">7</div><div class="step-body"><strong>Generate:</strong> LLM reads the chunks and generates a grounded answer. If info isn't in chunks → "I don't have that information" (no hallucination!)</div></div>
+    </div>
+    <div class="code-label">Full RAG Pipeline Code</div>
+    <pre><span class="kw">from</span> langchain_community.document_loaders <span class="kw">import</span> PyPDFLoader
+<span class="kw">from</span> langchain.text_splitter <span class="kw">import</span> RecursiveCharacterTextSplitter
+<span class="kw">from</span> langchain_openai <span class="kw">import</span> OpenAIEmbeddings, ChatOpenAI
+<span class="kw">from</span> langchain_pinecone <span class="kw">import</span> PineconeVectorStore
+<span class="kw">from</span> langchain_core.prompts <span class="kw">import</span> ChatPromptTemplate
+
+<span class="cm"># ── INGESTION (runs once when you add new documents) ──</span>
+loader = <span class="cls">PyPDFLoader</span>(<span class="str">"company_policy.pdf"</span>)
+docs = loader.<span class="fn">load</span>()
+
+splitter = <span class="cls">RecursiveCharacterTextSplitter</span>(
+    chunk_size=<span class="num">1000</span>,    <span class="cm"># characters per chunk</span>
+    chunk_overlap=<span class="num">200</span>,  <span class="cm"># overlap so context isn't lost at boundaries</span>
+    separators=[<span class="str">"\n\n"</span>, <span class="str">"\n"</span>, <span class="str">" "</span>]  <span class="cm"># split at paragraphs first, then lines, then words</span>
+)
+chunks = splitter.<span class="fn">split_documents</span>(docs)
+
+embeddings = <span class="cls">OpenAIEmbeddings</span>(model=<span class="str">"text-embedding-3-small"</span>)
+vectorstore = <span class="cls">PineconeVectorStore</span>.<span class="fn">from_documents</span>(
+    chunks, embeddings, index_name=<span class="str">"knowledge-base"</span>
+)
+
+<span class="cm"># ── RETRIEVAL + GENERATION (runs for every user question) ──</span>
+retriever = vectorstore.<span class="fn">as_retriever</span>(search_type=<span class="str">"mmr"</span>, search_kwargs={<span class="str">"k"</span>: <span class="num">5</span>})
+
+prompt = <span class="cls">ChatPromptTemplate</span>.from_messages([
+    (<span class="str">"system"</span>, <span class="str">"""Answer ONLY using the provided context.
+If the answer is not in the context, say: 'I don't have that information.'
+Do NOT use outside knowledge. Do NOT guess.
+
+Context:
+{context}"""</span>),
+    (<span class="str">"human"</span>, <span class="str">"{question}"</span>)
+])
+
+llm = <span class="cls">ChatOpenAI</span>(model=<span class="str">"gpt-4o"</span>, temperature=<span class="num">0</span>)
+
+<span class="cm"># Full RAG chain</span>
+rag_chain = (
+    {<span class="str">"context"</span>: retriever, <span class="str">"question"</span>: <span class="cls">RunnablePassthrough</span>()}
+    | prompt | llm | <span class="cls">StrOutputParser</span>()
+)
+
+answer = rag_chain.<span class="fn">invoke</span>(<span class="str">"What is the refund policy for enterprise customers?"</span>)</pre>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-or">Interview Q&A</span><h3>Day 15 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">Explain your RAG-Based Knowledge Assistant end to end. <span class="arr">▶</span></div><div class="qa-ans">My RAG-Based Knowledge Assistant pipeline: (1) Ingestion: Loaded PDFs/text files using PyPDFLoader. Split with RecursiveCharacterTextSplitter (chunk_size=1000, overlap=200) — chose recursive splitter because it respects paragraph structure before resorting to character splits. (2) Embedding: Used Google's embedding-001 model to convert chunks to 768-dimensional vectors. (3) Storage: Stored in Pinecone with metadata (source filename, page number, section) enabling metadata filtering at retrieval time. (4) Retrieval: MMR search (not pure cosine similarity) to retrieve 5 diverse, relevant chunks — avoids returning 5 nearly identical chunks about the same point. (5) Augmentation: Retrieved chunks injected into a structured prompt with explicit grounding instruction: "Answer ONLY from the provided context. If not found, say I don't have that information." (6) Generation: Gemini-pro generates answer. Temperature=0 for factual consistency. (7) Anti-hallucination: The grounding instruction + temperature=0 + RAG context (not relying on parametric memory) gave me 0.85+ faithfulness score on RAGAS evaluation.</div></div>
+</div>
+
+<!-- DAY 16 -->
+<div class="pg" id="pg-d16">
+  <div class="hero w3-hero"><div class="hero-emoji">🎯</div><div class="hero-text"><h2>Day 16 — Advanced Retrieval</h2><p>MMR · HyDE · Cross-encoder re-ranking · Hybrid search · ParentDocumentRetriever</p></div><div class="hero-week">Week 3 · Day 16</div></div>
+
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story</div><p>Basic RAG is like searching Google by typing one keyword and taking the top 5 results. <strong>Advanced RAG</strong> is like a professional researcher who: searches multiple angles, checks if results are actually useful, removes duplicate findings, and gets a second opinion from a smarter checker before giving you the final answer.</p></div>
+
+  <div class="sec-head"><span class="day-badge p-or">Technique 1</span><h3>MMR — Max Marginal Relevance</h3></div>
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story</div><p>Imagine searching for "best pizza" and the top 5 results are all from the same Domino's location, just different pages. That's useless — you want 5 DIFFERENT restaurants! MMR does this: "Give me chunks that are relevant AND different from each other." <strong>MMR = Relevance + Diversity.</strong></p></div>
+  <div class="concept"><div class="concept-title">💡 Used in both your RAG projects!</div>
+    <p>MMR balances two scores: similarity to the query (relevance) vs similarity to already-selected chunks (penalizes redundancy). <code>lambda_mult</code> controls the balance: 1.0 = pure relevance, 0.0 = pure diversity, 0.5 = balanced.</p>
+    <pre>retriever = vectorstore.<span class="fn">as_retriever</span>(
+    search_type=<span class="str">"mmr"</span>,
+    search_kwargs={<span class="str">"k"</span>: <span class="num">5</span>, <span class="str">"lambda_mult"</span>: <span class="num">0.5</span>}  <span class="cm"># balanced relevance + diversity</span>
+)</pre>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-or">Technique 2</span><h3>HyDE — Hypothetical Document Embedding</h3></div>
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story</div><p>You're looking for a specific book in a library. Instead of searching for "book about cooking Italian food" (your question), you first imagine what the ANSWER would look like — "A book with recipes for pasta, pizza, tiramisu..." and THEN search for books matching THAT description. You find better matches! <strong>HyDE = imagine the answer first, then search.</strong></p></div>
+  <div class="concept"><div class="concept-title">💡 Why it works</div>
+    <p>Questions and answers live in DIFFERENT embedding spaces. "How does RAG work?" (a question) is farther from "RAG works by retrieving relevant documents..." (a statement) than you'd expect. HyDE generates a hypothetical answer statement, then searches with THAT — finding documents that look like answers, not questions.</p>
+    <div class="code-label">HyDE Implementation</div>
+    <pre><span class="cm"># Step 1: Generate a hypothetical answer</span>
+hypothesis_prompt = <span class="str">"Write a short paragraph that would answer: {question}"</span>
+hypothetical_answer = llm.<span class="fn">invoke</span>(hypothesis_prompt.format(question=user_question))
+
+<span class="cm"># Step 2: Embed the HYPOTHETICAL ANSWER (not the question)</span>
+hyp_embedding = embeddings.<span class="fn">embed_query</span>(hypothetical_answer.content)
+
+<span class="cm"># Step 3: Search with the hypothetical embedding</span>
+results = vectorstore.<span class="fn">similarity_search_by_vector</span>(hyp_embedding, k=<span class="num">5</span>)</pre>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-or">Technique 3</span><h3>Cross-Encoder Re-ranking</h3></div>
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story</div><p>Imagine you have 100 candidates for a job. First, an HR assistant quickly screens them all (like vector search — fast but rough). They pick the top 20. Then a senior manager carefully reads each of the 20 resumes one by one to pick the best 5 (cross-encoder — slow but very accurate). <strong>Two-stage retrieval: fast rough → slow precise.</strong></p></div>
+  <div class="concept"><div class="concept-title">💡 Bi-encoder vs Cross-encoder</div>
+    <table class="tbl">
+      <tr><th></th><th>Bi-encoder (vector search)</th><th>Cross-encoder (reranker)</th></tr>
+      <tr><td>How it works</td><td>Embeds query and docs SEPARATELY, then compares</td><td>Reads query AND doc TOGETHER to score relevance</td></tr>
+      <tr><td>Speed</td><td>Very fast (pre-computed embeddings)</td><td>Slow (must process query+doc pair)</td></tr>
+      <tr><td>Accuracy</td><td>Good (captures meaning)</td><td>Excellent (sees full context of both)</td></tr>
+      <tr><td>Use case</td><td>First-stage retrieval (get top 50 candidates)</td><td>Second-stage ranking (rerank to top 5)</td></tr>
+    </table>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-or">Technique 4</span><h3>Hybrid Search — Keywords + Meaning</h3></div>
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story</div><p>Vector search is great at finding things with similar MEANING. But if you search for "GPT-4o" — a specific model name — vector search might return "large language models" which is related but misses the exact term. <strong>Hybrid search combines keyword matching (BM25) with meaning matching (vector) — best of both worlds!</strong></p></div>
+  <div class="concept"><div class="concept-title">💡 When to use</div>
+    <p>Technical documents with specific terms (model names, error codes, product IDs), legal documents with specific clause numbers, medical documents with drug names. Pure vector search misses exact keyword matches; hybrid catches them.</p>
+    <div class="remember"><div class="remember-head">🔴 This is your Agentic RAG's 3rd retrieval attempt!</div><p>In your self-correction loop: attempt 1 uses MMR vector search, attempt 2 uses HyDE, attempt 3 uses hybrid BM25+vector. Each attempt tries a genuinely different strategy — not just repeating the same search. That's why the self-correction actually helps instead of doing the same failing thing repeatedly.</p></div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-or">Interview Q&A</span><h3>Day 16 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">How did your Agentic RAG achieve ~30% reduction in irrelevant context? <span class="arr">▶</span></div><div class="qa-ans">Three mechanisms combined: (1) <strong>MMR-based ranking</strong> instead of pure cosine similarity: MMR penalizes documents similar to already-selected ones. So instead of 5 nearly identical chunks all saying the same thing, I get 5 diverse chunks each contributing new information. This alone eliminates a lot of redundant context. (2) <strong>Metadata filtering</strong>: Before the vector search even runs, I filter by document attributes (doc_type, date_range, source). If the query is about "2025 pricing," filtering to docs with date≥2025 eliminates entire irrelevant document categories upfront. (3) <strong>Confidence-gated injection</strong>: Only chunks with retrieval confidence (cosine similarity score) ≥ 0.75 get injected into the LLM context. Low-confidence chunks — potentially irrelevant or loosely related — are excluded and trigger re-retrieval instead. Together, these three mechanisms reduced irrelevant context by approximately 30% compared to a baseline naive top-K cosine similarity retrieval.</div></div>
+</div>
+
+<!-- DAY 17 -->
+<div class="pg" id="pg-d17">
+  <div class="hero w3-hero"><div class="hero-emoji">🗄️</div><div class="hero-text"><h2>Day 17 — Vector Databases</h2><p>Pinecone · FAISS · ChromaDB · Index types · Distance metrics · Agentic RAG</p></div><div class="hero-week">Week 3 · Day 17</div></div>
+
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story</div><p>Imagine you have a library with a million books. Normal libraries organize by category or author name. But a <strong>vector database</strong> organizes books by MEANING — so all books about "heartbreak and loss" are near each other, even if one is a romance novel and another is a philosophy book. You can say "find me 5 books with similar MEANING to this paragraph" and it works instantly, even with a million books!</p></div>
+
+  <div class="sec-head"><span class="day-badge p-or">The Three You Must Know</span><h3>Pinecone vs FAISS vs ChromaDB</h3></div>
+  <div class="concept"><div class="concept-title">💡 Comparison — Know this for every interview</div>
+    <table class="tbl">
+      <tr><th>Feature</th><th>🌲 Pinecone</th><th>⚡ FAISS</th><th>🔵 ChromaDB</th></tr>
+      <tr><td>Type</td><td>Managed cloud service</td><td>In-memory library (C++)</td><td>Open-source server</td></tr>
+      <tr><td>Setup</td><td>Sign up, get API key, done</td><td>pip install, no server needed</td><td>pip install, local or server mode</td></tr>
+      <tr><td>Scale</td><td>Billions of vectors, auto-scales</td><td>RAM-limited, millions</td><td>Millions, good for medium scale</td></tr>
+      <tr><td>Metadata filtering</td><td>Native, powerful, fast</td><td>Manual pre/post filter</td><td>Native, simple</td></tr>
+      <tr><td>Persistence</td><td>Cloud-native, always on</td><td>Must serialize/load manually</td><td>Built-in SQLite persistence</td></tr>
+      <tr><td>Cost</td><td>Paid (serverless tier free)</td><td>Free forever</td><td>Free (self-hosted)</td></tr>
+      <tr><td>Best for</td><td>Production apps at scale</td><td>Research, offline pipelines</td><td>Prototyping, local dev</td></tr>
+    </table>
+    <div class="analogy"><div class="analogy-head">🟢 Simple decision rule</div><p><strong>Prototyping:</strong> ChromaDB — easiest, local, persistent. <strong>Research/offline:</strong> FAISS — fastest, free, no cloud needed. <strong>Production:</strong> Pinecone — reliable, managed, scales automatically. That's why you used Pinecone for your Agentic RAG FastAPI service.</p></div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-or">Topic 2</span><h3>Distance Metrics — How Similarity is Measured</h3></div>
+  <div class="concept"><div class="concept-title">💡 Three ways to measure "closeness" of vectors</div>
+    <ul>
+      <li><strong>Cosine Similarity:</strong> Measures the ANGLE between two vectors — doesn't care about magnitude, only direction. Best for text (two documents can be different lengths but mean the same thing). Range: -1 to 1, where 1 = identical meaning.</li>
+      <li><strong>Euclidean (L2):</strong> Actual distance between two points in space. Like measuring the straight-line distance on a map. Sensitive to magnitude — longer documents can have artificially large distances.</li>
+      <li><strong>Dot Product:</strong> Cosine × magnitude. When vectors are normalized (same length), dot product = cosine similarity. OpenAI embeddings are normalized, so dot product works fine.</li>
+    </ul>
+    <div class="remember"><div class="remember-head">🔴 For your interviews: Use cosine similarity for text</div><p>OpenAI and Google embeddings are L2-normalized, so cosine similarity and dot product give the same result. Pinecone defaults to cosine. FAISS uses L2 by default — configure it to inner product (=cosine for normalized vectors) for text applications.</p></div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-or">Interview Q&A</span><h3>Day 17 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">Why did you choose Pinecone specifically for your Agentic RAG project? <span class="arr">▶</span></div><div class="qa-ans">Three specific reasons that ChromaDB and FAISS couldn't meet: (1) <strong>Native metadata filtering</strong>: My self-correction loop filters retrieved documents by source type and confidence level at query time. Pinecone's metadata filter runs efficiently at the server level before returning results. With FAISS I would have had to retrieve many candidates and filter in Python — much slower and would pull irrelevant data first. (2) <strong>MMR support via LangChain integration</strong>: PineconeVectorStore.as_retriever(search_type="mmr") works out of the box. The lambda_mult parameter for diversity control is directly configurable. (3) <strong>Production persistence for FastAPI</strong>: My FastAPI service needs storage that survives server restarts and scales with load. Pinecone is a managed cloud service — zero ops, reliable SLA. FAISS requires saving/loading index files manually, ChromaDB works for single-server scenarios. I use ChromaDB in local development and switch to Pinecone for the deployed FastAPI service.</div></div>
+</div>
+
+<!-- DAY 18 -->
+<div class="pg" id="pg-d18">
+  <div class="hero w3-hero"><div class="hero-emoji">📊</div><div class="hero-text"><h2>Day 18 — RAGAS & DeepEval</h2><p>All 5 RAGAS metrics · DeepEval · LLM-as-judge · Human evaluation rubrics</p></div><div class="hero-week">Week 3 · Day 18</div></div>
+
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story</div><p>Imagine you baked a cake and want to know if it's good. You could: (A) Ask 10 people to taste it and rate it (human evaluation). (B) Use a machine that measures sugar content, moisture level, and temperature (automated metrics). <strong>RAGAS is the measuring machine for AI answers!</strong> It checks specific things about the answer like "did the AI use the information it was given?" and "does the answer actually answer the question?"</p></div>
+
+  <div class="sec-head"><span class="day-badge p-or">All 5 RAGAS Metrics</span><h3>Know Every One Cold</h3></div>
+  <div class="concept"><div class="concept-title">💡 RAGAS requires: (question, answer, contexts, ground_truth)</div>
+    <table class="tbl">
+      <tr><th>Metric</th><th>Simple English</th><th>Formula Concept</th><th>Target Score</th></tr>
+      <tr><td>Faithfulness</td><td>"Did the AI only use what it was given?" — catches hallucination</td><td>Supported claims ÷ Total claims in answer</td><td>0.85+ (your project achieved this!)</td></tr>
+      <tr><td>Answer Relevancy</td><td>"Does the answer actually answer the question?"</td><td>Similarity(reverse-engineered question, original question)</td><td>0.80+</td></tr>
+      <tr><td>Context Precision</td><td>"Of everything retrieved, how much was actually useful?"</td><td>Useful chunks ÷ Total chunks retrieved</td><td>0.75+</td></tr>
+      <tr><td>Context Recall</td><td>"Did we retrieve everything we needed?"</td><td>Retrieved relevant ÷ All relevant in corpus</td><td>0.70+</td></tr>
+      <tr><td>Answer Correctness</td><td>"Is the answer factually right vs the known correct answer?"</td><td>F1 score between generated answer and ground truth</td><td>0.75+</td></tr>
+    </table>
+    <div class="code-label">Using RAGAS in your Evaluation Framework</div>
+    <pre><span class="kw">from</span> ragas <span class="kw">import</span> evaluate
+<span class="kw">from</span> ragas.metrics <span class="kw">import</span> faithfulness, answer_relevancy, context_precision, context_recall
+<span class="kw">from</span> datasets <span class="kw">import</span> Dataset
+
+<span class="cm"># Your evaluation data</span>
+eval_data = {
+    <span class="str">"question"</span>: [<span class="str">"What is the refund policy?"</span>],
+    <span class="str">"answer"</span>: [<span class="str">"Customers get 30 days for refunds on all products."</span>],
+    <span class="str">"contexts"</span>: [[<span class="str">"Our refund policy allows 30-day returns for eligible items."</span>]],
+    <span class="str">"ground_truth"</span>: [<span class="str">"The refund window is 30 days for all products."</span>]
+}
+
+dataset = <span class="cls">Dataset</span>.from_dict(eval_data)
+result = <span class="fn">evaluate</span>(
+    dataset,
+    metrics=[faithfulness, answer_relevancy, context_precision, context_recall]
+)
+print(result)
+<span class="cm"># {'faithfulness': 0.92, 'answer_relevancy': 0.88, ...}</span>
+<span class="cm"># My LLM Eval Framework achieved 0.85+ faithfulness!</span></pre>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-or">DeepEval</span><h3>Beyond RAGAS</h3></div>
+  <div class="concept"><div class="concept-title">💡 More flexible, CI/CD-friendly</div>
+    <ul>
+      <li><strong>G-Eval:</strong> You define ANY evaluation criterion in natural language — GPT-4 scores it. Most flexible metric.</li>
+      <li><strong>Hallucination metric:</strong> Dedicated hallucination detection, stronger than RAGAS faithfulness alone.</li>
+      <li><strong>pytest integration:</strong> Write evaluations as unit tests — run in CI/CD pipelines. If faithfulness drops below 0.80, the build FAILS.</li>
+      <li><strong>Answer consistency:</strong> Same question asked 3 ways — does the model give consistent answers?</li>
+    </ul>
+    <table class="tbl">
+      <tr><th></th><th>RAGAS</th><th>DeepEval</th></tr>
+      <tr><td>Best for</td><td>RAG pipeline evaluation (standard metrics)</td><td>General LLM evaluation, custom criteria, CI/CD</td></tr>
+      <tr><td>Metrics type</td><td>Standardized (same across all teams)</td><td>Flexible (define your own in English)</td></tr>
+      <tr><td>CI/CD</td><td>No pytest integration</td><td>Native pytest integration</td></tr>
+      <tr><td>Used in your projects</td><td>Agentic RAG, LLM Eval Framework</td><td>LLM Eval Framework (combined)</td></tr>
+    </table>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-or">Interview Q&A</span><h3>Day 18 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">Explain all 5 RAGAS metrics and what a bad score on each one means. <span class="arr">▶</span></div><div class="qa-ans"><strong>Faithfulness (0.85+ achieved)</strong>: Fraction of answer claims supported by context. Low score means the model is hallucinating — making claims not in the retrieved documents. Fix: better grounding instruction + lower temperature. <strong>Answer Relevancy</strong>: Does the answer address what was asked? Low score means the model went off-topic. Fix: more specific prompt instructions, check if retrieval is bringing relevant context. <strong>Context Precision</strong>: Of retrieved chunks, what fraction were actually used? Low score means you're retrieving junk — irrelevant chunks padding the context. Fix: better metadata filtering, MMR, higher similarity threshold. <strong>Context Recall</strong>: Were all necessary chunks retrieved? Low score means important information was NOT retrieved. Fix: better chunking strategy, lower similarity threshold, add hybrid search. <strong>Answer Correctness</strong>: Is the answer factually right vs ground truth? Low score means the model made factual errors. Fix: better context retrieval (correct info wasn't in context), or model is ignoring context (faithfulness issue).</div></div>
+</div>
+
+<!-- DAY 19 -->
+<div class="pg" id="pg-d19">
+  <div class="hero w3-hero"><div class="hero-emoji">👁️</div><div class="hero-text"><h2>Day 19 — LLM Observability</h2><p>What to monitor · LangSmith deep dive · Execution trace logging · A/B testing</p></div><div class="hero-week">Week 3 · Day 19</div></div>
+
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story</div><p>Imagine you're a doctor monitoring a patient in the ICU. You don't just check if the patient is alive or dead — you watch their heart rate, blood pressure, oxygen level, temperature, ALL THE TIME. If something goes wrong, you know EXACTLY which vital sign changed first and when.</p><p style="margin-top:.5rem"><strong>LLM Observability is being an ICU doctor for your AI system.</strong> You monitor latency (how long each step took), token usage (how expensive each call was), retrieval scores (was the context good?), faithfulness scores (is the answer grounded?) — all the time. When something breaks, you know exactly where and why.</p></div>
+
+  <div class="concept"><div class="concept-title">💡 Key Metrics to Monitor in Production</div>
+    <table class="tbl">
+      <tr><th>Metric</th><th>What it tells you</th><th>Alert when...</th></tr>
+      <tr><td>Latency per step</td><td>Which node in your graph is slow</td><td>p95 > 5 seconds</td></tr>
+      <tr><td>Token usage per call</td><td>Context bloat — are prompts getting too long?</td><td>Consistent increases over time</td></tr>
+      <tr><td>Faithfulness score (RAGAS)</td><td>Is the model hallucinating more?</td><td>Drops below 0.75 for 3+ days</td></tr>
+      <tr><td>Self-correction trigger rate</td><td>How often does retrieval fail confidence check?</td><td>> 40% of queries need re-retrieval</td></tr>
+      <tr><td>Error rate</td><td>Tool failures, parsing errors, timeouts</td><td>> 1% of requests fail</td></tr>
+      <tr><td>Cost per query</td><td>Are API costs sustainable?</td><td>Exceeds budget threshold</td></tr>
+    </table>
+    <div class="remember"><div class="remember-head">🔴 Your Agentic RAG's execution trace logging IS observability</div><p>When your FastAPI endpoint returns <code>execution_trace: [{step: "retrieve", confidence: 0.62, re_retrieved: true}, {step: "generate", faithfulness: 0.88}]</code> — that IS observability. LangSmith is the production-grade, persistent, searchable, UI-enabled version of your custom trace logging.</p></div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-or">Interview Q&A</span><h3>Day 19 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">Why is LLM Observability specifically listed on your resume? What makes it important? <span class="arr">▶</span></div><div class="qa-ans">LLM observability is critical because agentic AI systems are black boxes without it. When an agent gives a wrong answer after 5 tool calls and 3 retrieval attempts, you need to know: Which step went wrong first? Was it bad retrieval, a bad prompt, a wrong routing decision, or a hallucination at generation? Without observability, you just know "the output was wrong" — debugging is guesswork. With LangSmith, you see the full execution trace: every node's exact input, every LLM's exact prompt, every tool call and result, every routing decision and why. This is especially critical for my Agentic RAG self-correction loop — I built execution trace logging into the FastAPI response specifically so clients can see the reasoning trail: "retrieved with confidence 0.62, triggered re-retrieval with HyDE, achieved confidence 0.81, generated answer with faithfulness 0.88." This makes the system explainable, debuggable, and trustworthy in production.</div></div>
+</div>
+
+<!-- DAY 20 -->
+<div class="pg" id="pg-d20">
+  <div class="hero w3-hero"><div class="hero-emoji">🏭</div><div class="hero-text"><h2>Day 20 — FastAPI & Docker</h2><p>Async endpoints · Pydantic models · Docker containers · Retry patterns</p></div><div class="hero-week">Week 3 · Day 20</div></div>
+
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story</div><p><strong>FastAPI</strong> is like a restaurant's front door — it receives customer orders (API requests) and sends them to the kitchen (your AI code), then delivers the food (response) back. <strong>Docker</strong> is like a lunchbox — you pack your entire restaurant (code, libraries, settings) into one portable box that works identically on any computer, anywhere in the world.</p></div>
+
+  <div class="sec-head"><span class="day-badge p-or">FastAPI</span><h3>Production AI Service Pattern</h3></div>
+  <div class="concept"><div class="concept-title">💡 How ALL 3 of your projects expose APIs</div>
+    <div class="code-label">Your Agentic RAG FastAPI Service</div>
+    <pre><span class="kw">from</span> fastapi <span class="kw">import</span> FastAPI, HTTPException
+<span class="kw">from</span> pydantic <span class="kw">import</span> BaseModel
+<span class="kw">from</span> typing <span class="kw">import</span> Optional
+<span class="kw">import</span> asyncio
+
+app = <span class="fn">FastAPI</span>(title=<span class="str">"Agentic RAG API"</span>, version=<span class="str">"1.0"</span>)
+
+<span class="cm"># Define request and response structure with Pydantic</span>
+<span class="kw">class</span> <span class="cls">QueryRequest</span>(BaseModel):
+    question: str
+    top_k: int = <span class="num">5</span>
+    metadata_filter: Optional[dict] = None
+
+<span class="kw">class</span> <span class="cls">QueryResponse</span>(BaseModel):
+    answer: str
+    faithfulness_score: float
+    retrieval_attempts: int
+    execution_trace: list[dict]  <span class="cm"># observability!</span>
+
+<span class="cm"># ALWAYS use async + await in FastAPI — never block the event loop!</span>
+<span class="dec">@app.post</span>(<span class="str">"/query"</span>, response_model=<span class="cls">QueryResponse</span>)
+<span class="kw">async def</span> <span class="fn">query_endpoint</span>(req: <span class="cls">QueryRequest</span>):
+    <span class="kw">try</span>:
+        <span class="cm"># ainvoke = async invoke — doesn't block other requests while waiting</span>
+        result = <span class="kw">await</span> rag_graph.<span class="fn">ainvoke</span>({
+            <span class="str">"question"</span>: req.question,
+            <span class="str">"top_k"</span>: req.top_k,
+            <span class="str">"filter"</span>: req.metadata_filter,
+            <span class="str">"attempts"</span>: <span class="num">0</span>
+        })
+        <span class="kw">return</span> <span class="cls">QueryResponse</span>(**result)
+    <span class="kw">except</span> Exception <span class="kw">as</span> e:
+        <span class="kw">raise</span> <span class="cls">HTTPException</span>(status_code=<span class="num">500</span>, detail=str(e))</pre>
+    <div class="remember"><div class="remember-head">🔴 Always use async/await in FastAPI with LLM calls</div><p>LLM API calls take 2–10 seconds. If you use synchronous invoke() in a FastAPI endpoint, the server is FROZEN for those seconds — no other request can be handled. Using async + ainvoke() means other requests are processed while waiting for the LLM. For 100 simultaneous users, this is the difference between fast responses and timeouts.</p></div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-or">Docker</span><h3>Containerize Your AI Apps</h3></div>
+  <div class="concept"><div class="concept-title">💡 The Dockerfile for all your projects</div>
+    <div class="code-label">Dockerfile</div>
+    <pre><span class="cm"># Start from Python 3.11 (slim = smaller image)</span>
+<span class="kw">FROM</span> python:3.11-slim
+
+<span class="cm"># Set working directory inside container</span>
+<span class="kw">WORKDIR</span> /app
+
+<span class="cm"># Copy and install dependencies FIRST (Docker layer caching)</span>
+<span class="kw">COPY</span> requirements.txt .
+<span class="kw">RUN</span> pip install --no-cache-dir -r requirements.txt
+
+<span class="cm"># Copy your actual code</span>
+<span class="kw">COPY</span> . .
+
+<span class="cm"># Expose the port your FastAPI runs on</span>
+<span class="kw">EXPOSE</span> <span class="num">8000</span>
+
+<span class="cm"># Command to start the server</span>
+<span class="kw">CMD</span> [<span class="str">"uvicorn"</span>, <span class="str">"main:app"</span>, <span class="str">"--host"</span>, <span class="str">"0.0.0.0"</span>, <span class="str">"--port"</span>, <span class="str">"8000"</span>]</pre>
+    <div class="code-label">Build and Run</div>
+    <pre>docker build -t agentic-rag .
+docker run -p 8000:8000 --env-file .env agentic-rag
+<span class="cm"># --env-file .env passes API keys without hardcoding them in the image!</span></pre>
+  </div>
+</div>
+
+<!-- DAY 21 -->
+<div class="pg" id="pg-d21">
+  <div class="hero w3-hero"><div class="hero-emoji">📝</div><div class="hero-text"><h2>Day 21 — Week 3 Review</h2><p>RAG · Advanced Retrieval · Vector DBs · RAGAS · Observability · FastAPI · Docker</p></div><div class="hero-week">Week 3 · Day 21</div></div>
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Week 3 in One Paragraph</div><p>This week you mastered: <strong>RAG</strong> = load, split, embed, store, retrieve, augment, generate — grounded AI answers. <strong>Advanced retrieval</strong> makes it better: <strong>MMR</strong> adds diversity, <strong>HyDE</strong> fixes the question-answer embedding gap, <strong>cross-encoder reranking</strong> adds a precise second-stage filter, <strong>hybrid search</strong> combines keywords + meaning. <strong>Vector databases</strong>: Pinecone for production, FAISS for research, ChromaDB for local dev. <strong>RAGAS</strong> measures 5 things: faithfulness (no hallucination), answer relevancy, context precision, context recall, answer correctness. <strong>DeepEval</strong> adds custom criteria and CI/CD. <strong>LLM Observability</strong> is monitoring every step of your AI — you did this with execution trace logging in your Agentic RAG FastAPI. <strong>FastAPI + Docker</strong> packages and deploys your AI as a production service.</p></div>
+  <div class="concept"><div class="concept-title">📋 Quick Self-Test</div>
+    <div class="chk">
+      <label><input type="checkbox"><span>Explain the full RAG pipeline in 7 steps (load, split, embed, store, retrieve, augment, generate)</span></label>
+      <label><input type="checkbox"><span>What is MMR and why is it better than pure cosine similarity?</span></label>
+      <label><input type="checkbox"><span>Explain HyDE in simple terms and when you'd use it</span></label>
+      <label><input type="checkbox"><span>Compare Pinecone, FAISS, and ChromaDB — when do you use each?</span></label>
+      <label><input type="checkbox"><span>Explain all 5 RAGAS metrics and what a low score on each means</span></label>
+      <label><input type="checkbox"><span>What is the difference between RAGAS and DeepEval?</span></label>
+      <label><input type="checkbox"><span>Why do you use async/await in FastAPI endpoints that call LLMs?</span></label>
+      <label><input type="checkbox"><span>How did your Agentic RAG reduce irrelevant context by ~30%?</span></label>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ WEEK 4 ══════════════════════════════════════ -->
+<!-- DAY 22-24 -->
+<div class="pg" id="pg-d22">
+  <div class="hero w4-hero"><div class="hero-emoji">🏗️</div><div class="hero-text"><h2>Days 22–24 — Your 3 Projects Deep Dive</h2><p>Every design decision · Every number · Every challenge solved</p></div><div class="hero-week">Week 4 · Days 22–24</div></div>
+
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Why Project Questions Are the Hardest</div><p>Interviewers know anyone can memorize definitions. But if you BUILT something, you know the messy details — why you chose component A over B, what broke first, how you fixed it, what you'd do differently. <strong>Own every decision in your projects like a proud builder explains their building.</strong></p></div>
+
+  <div class="sec-head"><span class="day-badge p-bl">Project 1</span><h3>LLM Evaluation Framework</h3></div>
+  <div class="concept"><div class="concept-title">💡 Stack: Python · LangChain · RAGAS · OpenAI API · Gemini API · Streamlit</div>
+    <h4>Key Achievement: 0.85+ Faithfulness Score</h4>
+    <div class="steps">
+      <div class="step"><div class="step-num" style="background:var(--w4)">1</div><div class="step-body"><strong>Input:</strong> (question, retrieved_context, ground_truth) triplets from your evaluation dataset. Support both OpenAI GPT-4o and Gemini 1.5 Pro as the evaluated models.</div></div>
+      <div class="step"><div class="step-num" style="background:var(--w4)">2</div><div class="step-body"><strong>Evaluation Engine:</strong> RAGAS evaluates faithfulness, relevancy, precision, recall. DeepEval adds G-Eval custom criteria for reasoning quality and instruction adherence.</div></div>
+      <div class="step"><div class="step-num" style="background:var(--w4)">3</div><div class="step-body"><strong>Model Comparison:</strong> Same prompt → GPT-4o → score. Same prompt → Gemini → score. Delta analysis: who's better on which dimension?</div></div>
+      <div class="step"><div class="step-num" style="background:var(--w4)">4</div><div class="step-body"><strong>Structured Reports:</strong> JSON reports with scores, reasoning, failure type, timestamp. Used with_structured_output() for reliable parsing.</div></div>
+      <div class="step"><div class="step-num" style="background:var(--w4)">5</div><div class="step-body"><strong>Streamlit Dashboard:</strong> Score trends over time, model comparison charts, failure category breakdown, filter by model/task type.</div></div>
+    </div>
+    <div class="qa-box"><div class="qa-q" onclick="tqa(this)">How did you achieve 0.85+ faithfulness? What specifically caused it? <span class="arr">▶</span></div><div class="qa-ans"><strong>Four specific choices caused the 0.85+ faithfulness score:</strong><br><strong>1. Explicit anti-hallucination system prompt:</strong> "Answer ONLY based on the provided context. Do NOT use outside knowledge. If the information is not in the context, say 'I don't have sufficient information.' Never guess." — This single instruction is the biggest driver of faithfulness.<br><strong>2. Temperature = 0:</strong> Zero randomness means the model always chooses the most probable (most conservative, most grounded) token — it won't "fill in" details creatively.<br><strong>3. High-quality retrieved context:</strong> Used MMR retrieval to ensure diverse, relevant chunks. Poor context = model forced to hallucinate to fill gaps. Good context = model can simply extract and paraphrase.<br><strong>4. GPT-4o for evaluation (LLM-as-judge):</strong> RAGAS faithfulness itself uses an LLM to judge. Using GPT-4o as the judge gives more reliable claim-level grounding checks than smaller models. My framework scored 0.85+ across both OpenAI and Gemini generated answers — meaning both models behaved faithfully when given the right prompting and context.</div></div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-bl">Project 2</span><h3>Agentic RAG with Self-Correction</h3></div>
+  <div class="concept"><div class="concept-title">💡 Stack: Python · LangChain · LangGraph · Pinecone · RAGAS · Gemini API · FastAPI</div>
+    <h4>Key Achievement: ~30% Reduction in Irrelevant Context</h4>
+    <div class="qa-box"><div class="qa-q" onclick="tqa(this)">Walk through a complete query from user input to final response. <span class="arr">▶</span></div><div class="qa-ans">User sends: "What are the enterprise pricing tiers for 2025?" via POST /query.<br><br><strong>State initialized:</strong> {question: "...", attempts: 0, confidence: 0, documents: [], answer: "", faithfulness: 0}<br><br><strong>Node 1 — retrieve_node:</strong> Pinecone vector search with metadata_filter={year: 2025, doc_type: "pricing"} + MMR ranking → returns 5 diverse chunks with similarity scores [0.91, 0.87, 0.83, 0.78, 0.71]. Average confidence = 0.82. State updated: {documents: [...5 chunks...], confidence: 0.82, attempts: 1}<br><br><strong>Routing — route_after_retrieval:</strong> attempts(1) < 3 AND confidence(0.82) >= 0.75 → "generate"<br><br><strong>Node 2 — generate_node:</strong> 5 chunks injected into prompt. Gemini generates grounded answer with specific pricing tiers from the context. State updated: {answer: "Enterprise: $999/mo for 50 users..."}<br><br><strong>Node 3 — grade_node:</strong> RAGAS faithfulness check. Score: 0.91 (all claims traceable to chunks). 0.91 >= 0.7 → route to END.<br><br><strong>FastAPI response:</strong> {answer: "...", faithfulness_score: 0.91, retrieval_attempts: 1, execution_trace: [retrieve(confidence:0.82), grade(faithfulness:0.91)]}</div></div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-bl">Project 3</span><h3>Prompt Optimization Benchmarker</h3></div>
+  <div class="concept"><div class="concept-title">💡 Stack: Python · LangChain · OpenAI API · Gemini API · FastAPI · Streamlit</div>
+    <h4>Key Achievement: Top-performing prompt consistently above 0.80</h4>
+    <div class="qa-box"><div class="qa-q" onclick="tqa(this)">How does your automated ranking workflow work? Walk through the scoring. <span class="arr">▶</span></div><div class="qa-ans">The ranking system has three weighted scoring dimensions:<br><br><strong>1. Quality Score (weight: 50%)</strong> — LLM-as-judge evaluation. A GPT-4o call evaluates each response against a quality rubric: "Score this response 0-1 for accuracy, completeness, clarity, and relevance to the task." Uses with_structured_output() for reliable JSON scoring. Both OpenAI and Gemini responses are scored by GPT-4o to eliminate model-specific bias.<br><br><strong>2. Consistency Score (weight: 30%)</strong> — Each prompt variant runs 3 times with temperature=0.3. I calculate the standard deviation of the 3 quality scores, then compute: consistency = 1 - (std_dev × 2). A variant that scores 0.85, 0.86, 0.84 (std=0.01) gets consistency=0.98. A variant that scores 0.90, 0.60, 0.80 (std=0.12) gets consistency=0.76 — penalized for unreliability.<br><br><strong>3. Instruction Adherence Score (weight: 20%)</strong> — Rule-based, not LLM-based (deterministic). Checks: Did it follow the format? Within length limit? No forbidden phrases? This is binary per rule, averaged.<br><br><strong>Final Score</strong> = 0.5×quality + 0.3×consistency + 0.2×adherence. Rankings are generated for all 5×2=10 responses (5 strategies × 2 models). The top-performing variant consistently scored 0.80+ across all three dimensions.</div></div>
+  </div>
+</div>
+
+<!-- DAY 25 -->
+<div class="pg" id="pg-d25">
+  <div class="hero w4-hero"><div class="hero-emoji">🏗️</div><div class="hero-text"><h2>Day 25 — System Design</h2><p>Design a production RAG system · Design an LLM eval pipeline · Failure modes</p></div><div class="hero-week">Week 4 · Day 25</div></div>
+
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Simple Story</div><p>System design is like planning to build a city, not just one building. You can't just say "build houses" — you need to plan roads (data flow), power lines (infrastructure), hospitals (error handling), fire stations (monitoring), and how everything scales when the city grows from 100 to 1 million people. <strong>System design questions test if you think like an architect, not just a coder.</strong></p></div>
+
+  <div class="sec-head"><span class="day-badge p-bl">Framework</span><h3>How to Answer System Design Questions</h3></div>
+  <div class="concept"><div class="concept-title">💡 Always follow this structure</div>
+    <div class="steps">
+      <div class="step"><div class="step-num" style="background:var(--w4)">1</div><div class="step-body"><strong>Requirements (1–2 min):</strong> Clarify functional needs (what it does) and non-functional needs (scale, latency, cost, reliability). Ask before designing.</div></div>
+      <div class="step"><div class="step-num" style="background:var(--w4)">2</div><div class="step-body"><strong>High-level components (2 min):</strong> Name the main boxes — ingestion pipeline, query API, vector store, LLM, cache, evaluation loop, monitoring.</div></div>
+      <div class="step"><div class="step-num" style="background:var(--w4)">3</div><div class="step-body"><strong>Data flow (2–3 min):</strong> Walk through what happens step by step for the main use case.</div></div>
+      <div class="step"><div class="step-num" style="background:var(--w4)">4</div><div class="step-body"><strong>Scale considerations:</strong> What breaks first when you go from 100 users to 100,000? How do you fix it?</div></div>
+      <div class="step"><div class="step-num" style="background:var(--w4)">5</div><div class="step-body"><strong>Failure modes:</strong> What can go wrong and how do you handle it? Hallucinations, API timeouts, retrieval degradation, infinite loops.</div></div>
+    </div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-bl">Design 1</span><h3>Production RAG System</h3></div>
+  <div class="concept"><div class="concept-title">💡 Your Agentic RAG project but at scale</div>
+    <h4>Components:</h4>
+    <ul>
+      <li><strong>Ingestion pipeline:</strong> Document loader → chunker → embedder (batch) → Pinecone. Run async, idempotent (safe to re-run). Hash content to skip duplicates.</li>
+      <li><strong>Query API (FastAPI):</strong> Async endpoint → embed query → metadata filter → MMR retrieval → cross-encoder reranking → context assembly → LLM generation → RAGAS faithfulness check → return response + trace.</li>
+      <li><strong>Caching layer:</strong> Semantic cache (GPTCache) — similar questions get cached answers. Saves ~60% of LLM calls for FAQ-type queries.</li>
+      <li><strong>Evaluation loop:</strong> Log all (query, docs, response) → nightly RAGAS scoring → alert if faithfulness drops below 0.75.</li>
+      <li><strong>Observability:</strong> LangSmith for LLM traces + Prometheus for infrastructure (latency, error rate, throughput).</li>
+    </ul>
+    <h4>Failure modes and fixes:</h4>
+    <table class="tbl">
+      <tr><th>Failure</th><th>How you detect it</th><th>How you fix it</th></tr>
+      <tr><td>LLM API timeout</td><td>HTTP exception caught</td><td>Retry with exponential backoff; fallback to smaller model</td></tr>
+      <tr><td>Hallucination spike</td><td>RAGAS faithfulness alert</td><td>Rollback to previous prompt version; check retrieval quality</td></tr>
+      <tr><td>Infinite agent loop</td><td>max_attempts guard in state</td><td>Fallback response + alert; trace in LangSmith</td></tr>
+      <tr><td>Context window overflow</td><td>Token limit error</td><td>Reduce chunk count, summarize history, truncate context</td></tr>
+    </table>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-bl">Interview Q&A</span><h3>Day 25 Practice Questions</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">Design an LLM evaluation pipeline for a company's AI product. <span class="arr">▶</span></div><div class="qa-ans"><strong>Requirements:</strong> Evaluate AI response quality continuously, catch regressions before users see them, support A/B testing of prompt changes. 1M responses/month.<br><br><strong>Components:</strong><br><strong>1. Log collection:</strong> Every (user_query, retrieved_docs, ai_response, model_version, prompt_version, latency, token_count) logged to a database with timestamp and session ID.<br><strong>2. Automated evaluation (nightly batch):</strong> Sample 500 logs → run RAGAS (faithfulness, relevancy) + DeepEval custom criteria → store scores with run_id and prompt_version for trend analysis.<br><strong>3. Human evaluation (weekly):</strong> 200 stratified samples → evaluators rate on structured rubric (accuracy, helpfulness, tone, safety) — exactly my Keywords Studios workflow at scale.<br><strong>4. Metrics dashboard:</strong> Faithfulness trend by week, failure category breakdown, model A vs B comparison, latency p50/p95/p99.<br><strong>5. Alert system:</strong> If faithfulness < 0.75 for 3 consecutive days → notify prompt engineering team. If latency p95 > 5s → notify infra team.<br><strong>6. A/B testing:</strong> Route 10% of traffic to new prompt version. After 1,000 samples, compare RAGAS scores. Auto-promote if statistically better, auto-rollback if worse.<br><strong>7. Feedback loop:</strong> Failure patterns → feed to prompt improvement cycle → validate improvement in next A/B test.</div></div>
+</div>
+
+<!-- DAY 26 -->
+<div class="pg" id="pg-d26">
+  <div class="hero w4-hero"><div class="hero-emoji">🎯</div><div class="hero-text"><h2>Day 26 — Behavioral Questions</h2><p>STAR method · Your Keywords Studios stories · "Tell me about yourself"</p></div><div class="hero-week">Week 4 · Day 26</div></div>
+
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> How to Answer Behavioral Questions</div><p>STAR = <strong>S</strong>ituation (set the scene) → <strong>T</strong>ask (what was your job?) → <strong>A</strong>ction (what did YOU do?) → <strong>R</strong>esult (what changed because of you?). Every behavioral answer should take 2–3 minutes. Practice saying them OUT LOUD — not in your head.</p></div>
+
+  <div class="sec-head"><span class="day-badge p-bl">Q1</span><h3>Tell Me About Yourself</h3></div>
+  <div class="concept"><div class="concept-title">💡 Your 2-Minute Script — Practice Until Smooth</div>
+    <div class="analogy"><div class="analogy-head">🟢 Say this out loud right now</div><p>"I'm Sri Sai Dileep, an AI Research Associate with 1+ year of hands-on experience across the full GenAI stack. At Keywords Studios supporting Amazon AI Operations, I evaluated 650+ AI responses per month using structured CoT rubrics, designed 50+ prompt chains weekly for agentic workflows, and enforced JSON Schema-validated outputs at scale — essentially contributing human feedback to the RLHF pipeline that drives LLM model improvements.<br><br>On the project side, I built three production-grade AI systems: an LLM Evaluation Framework that benchmarks OpenAI vs Gemini outputs achieving 0.85+ faithfulness; an Agentic RAG with Self-Correction using LangGraph and Pinecone that reduced irrelevant context by ~30%; and a Prompt Optimization Benchmarker that automatically compares 5 prompting strategies across models with consistent scores above 0.80.<br><br>My stack is Python, LangChain, LangGraph, RAGAS, OpenAI API, Gemini API, FastAPI, Docker, and Pinecone. I'm actively targeting AI Engineer and GenAI Engineer roles where I can build production AI systems at scale."</p></div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-bl">Q2</span><h3>Describe a systematic problem you identified at scale</h3></div>
+  <div class="concept"><div class="concept-title">💡 Your Keywords Studios STAR Story</div>
+    <ul>
+      <li><strong>S (Situation):</strong> At Keywords Studios evaluating AI responses for Amazon, I noticed a pattern across different task types — the model produced structurally valid JSON but with wrong value types (strings where integers were expected). These passed visual inspection but broke downstream integrations.</li>
+      <li><strong>T (Task):</strong> Identify the root cause, quantify the scope, and propose an actionable fix — not just flag individual instances.</li>
+      <li><strong>A (Action):</strong> Analyzed 3 weeks of logs, found this in ~12% of structured output tasks, categorized it as "schema adherence — value type failure," wrote a detailed analysis with 8 examples. Proposed: (1) value constraints in JSON Schema, (2) one-shot example in prompt, (3) with_structured_output() with Pydantic.</li>
+      <li><strong>R (Result):</strong> Prompt team implemented Pydantic validation. In the next evaluation batch, this failure type dropped from ~12% to under 2%. Documented as a best practice for all future structured output chains.</li>
+    </ul>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-bl">Q3</span><h3>Describe a technical challenge in your projects</h3></div>
+  <div class="concept"><div class="concept-title">💡 Agentic RAG infinite loop STAR story</div>
+    <ul>
+      <li><strong>S:</strong> During development of the Agentic RAG, I discovered a critical bug: the self-correction loop had no termination guarantee. Under certain query types, confidence threshold was never met, creating an infinite loop — burning API credits and hanging the FastAPI request indefinitely.</li>
+      <li><strong>T:</strong> Fix the infinite loop without degrading correctness for normal queries.</li>
+      <li><strong>A:</strong> Added max_attempts counter to LangGraph state. Routing function now checks: if attempts ≥ 3 → route to fallback node. Built intelligent progression: attempt 1 = MMR search, attempt 2 = HyDE reformulation, attempt 3 = hybrid BM25+vector. Each attempt is genuinely different, not a repetition.</li>
+      <li><strong>R:</strong> Zero infinite loops in production. The fallback path became a feature: returns {answer: "Insufficient information...", execution_trace: [...3 attempts...]} — honest about failure rather than hallucinating. Added this pattern to system design for all future agentic projects.</li>
+    </ul>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-bl">Common Questions</span><h3>Other Behavioral Q&As</h3></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">Why are you leaving / why do you want this role? <span class="arr">▶</span></div><div class="qa-ans">"My contract at Keywords Studios concluded in June 2026 — it was a fixed-term engagement supporting Amazon AI Operations. The year gave me exceptional depth in LLM evaluation and prompt engineering at scale — 650+ monthly evaluations sharpened my ability to identify exactly where and why models fail. But I've been building in parallel — three projects on my GitHub demonstrate I'm ready to be the engineer building these systems, not just evaluating them. The Agentic RAG project especially — designing the self-correction loop, integrating Pinecone + RAGAS + LangGraph + FastAPI into one production service — that's the kind of end-to-end engineering I want to do full-time. I'm targeting roles where I design and ship production AI systems."</div></div>
+  <div class="qa-box"><div class="qa-q" onclick="tqa(this)">What's your biggest weakness? <span class="arr">▶</span></div><div class="qa-ans">"Earlier in my development I spent too much time perfecting before testing with real users. Building the Gemini Health App taught me this — I spent a week refining the nutrition algorithm before testing if Gemini's vision recognition was even accurate enough to use as input. The vision accuracy was the bottleneck, not the algorithm. Now I timebox deeply and always build a working proof-of-concept within the first 2 days of any new feature, even if it's rough. Test the risky assumptions first. In evaluation work, this translated to getting a baseline rubric running across a full dataset before refining individual edge cases."</div></div>
+</div>
+
+<!-- DAY 27-30 -->
+<div class="pg" id="pg-d27">
+  <div class="hero w4-hero"><div class="hero-emoji">🎤</div><div class="hero-text"><h2>Days 27–30 — Mock Interviews & Final Prep</h2><p>Practice out loud · Identify gaps · Polish GitHub · Final checklist</p></div><div class="hero-week">Week 4 · Days 27–30</div></div>
+
+  <div class="explain"><div class="explain-head"><span class="emoji">🧒</span> Why Mock Interviews Are Non-Negotiable</div><p>Reading answers and saying answers OUT LOUD are completely different skills. When you read, you understand. When you speak, your brain has to retrieve AND organize AND speak simultaneously. Filler words ("umm", "like", "you know") appear. Thoughts get jumbled. <strong>The only way to get good at speaking is to practice speaking. Start today.</strong></p></div>
+
+  <div class="sec-head"><span class="day-badge p-bl">Day 27</span><h3>Mock Interview #1 — Technical Only</h3></div>
+  <div class="concept"><div class="concept-title">💡 Ask yourself these — answer out loud, time yourself (2–3 min each)</div>
+    <div class="chk">
+      <label><input type="checkbox"><span>Explain the transformer attention mechanism (target: 2 min, no filler words)</span></label>
+      <label><input type="checkbox"><span>Walk through your Agentic RAG architecture end-to-end (target: 3 min)</span></label>
+      <label><input type="checkbox"><span>What are all 5 RAGAS metrics? What does a low faithfulness score mean?</span></label>
+      <label><input type="checkbox"><span>Compare Pinecone vs FAISS vs ChromaDB — when do you use each?</span></label>
+      <label><input type="checkbox"><span>How does LangGraph's StateGraph work? Draw it on paper while explaining.</span></label>
+      <label><input type="checkbox"><span>What is RLHF and how does your Keywords Studios work connect to it?</span></label>
+      <label><input type="checkbox"><span>Design a production RAG system (3 minutes, no notes)</span></label>
+      <label><input type="checkbox"><span>Explain your Prompt Benchmarker's ranking workflow</span></label>
+    </div>
+    <div class="remember"><div class="remember-head">🔴 After Day 27</div><p>Write down every question where you paused, forgot something, or said "umm" more than twice. Those are your revision targets for Day 28. Don't move to mock interview 2 until those gaps are filled.</p></div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-bl">Day 29</span><h3>Mock Interview #2 — Full (Technical + Behavioral)</h3></div>
+  <div class="concept"><div class="concept-title">💡 Full interview simulation — 45 minutes, no notes</div>
+    <div class="chk">
+      <label><input type="checkbox"><span>Tell me about yourself (2 min, smooth, confident)</span></label>
+      <label><input type="checkbox"><span>Technical: explain your LLM Evaluation Framework project in detail</span></label>
+      <label><input type="checkbox"><span>Technical: how does your Agentic RAG self-correction loop work?</span></label>
+      <label><input type="checkbox"><span>Technical: write a LangGraph StateGraph on paper</span></label>
+      <label><input type="checkbox"><span>Technical: design an LLM eval pipeline (system design)</span></label>
+      <label><input type="checkbox"><span>Behavioral: describe a systematic problem you solved</span></label>
+      <label><input type="checkbox"><span>Behavioral: describe a technical challenge in your projects</span></label>
+      <label><input type="checkbox"><span>Why are you leaving / why do you want this role?</span></label>
+      <label><input type="checkbox"><span>Questions to ask the interviewer (prepare 3 good questions)</span></label>
+    </div>
+  </div>
+
+  <div class="sec-head"><span class="day-badge p-bl">Day 30</span><h3>Final Checklist Before Applying</h3></div>
+  <div class="concept"><div class="concept-title">💡 Everything must be ready before sending applications</div>
+    <div class="chk">
+      <label><input type="checkbox"><span>GitHub repos for all 3 projects are public with good README files</span></label>
+      <label><input type="checkbox"><span>LinkedIn profile is updated with your Keywords Studios experience and all 3 projects</span></label>
+      <label><input type="checkbox"><span>Resume matches exactly what you can speak to in an interview</span></label>
+      <label><input type="checkbox"><span>You can confidently answer every Q&A in this guide without notes</span></label>
+      <label><input type="checkbox"><span>You have 3 good questions to ask the interviewer</span></label>
+      <label><input type="checkbox"><span>You have done at least 1 mock interview out loud (not in your head)</span></label>
+      <label><input type="checkbox"><span>You know your expected salary range for AI Engineer roles in Bangalore</span></label>
+      <label><input type="checkbox"><span>You have a list of 20+ target companies to apply to</span></label>
+    </div>
+  </div>
+
+  <div class="big-tip">
+    <h3>🎯 Final Advice</h3>
+    <p>You have real experience. 650+ evaluations per month. 3 production projects. RAGAS scores, LangGraph graphs, FastAPI services. That's not theory — that's proof. In every interview, ground your answers in SPECIFIC things you built and specific numbers you achieved. "I achieved 0.85+ faithfulness" is infinitely more powerful than "I understand faithfulness." Own your work. Go get it. 🚀</p>
+  </div>
+</div>
+
+</main>
+
+<script>
+function go(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nl').forEach(l=>l.classList.remove('on'));
+  const pg=document.getElementById('pg-'+id);
+  const nl=document.querySelector('[onclick="go(\''+id+'\')"]');
+  if(pg) pg.classList.add('on');
+  if(nl) nl.classList.add('on');
+  window.scrollTo(0,0);
+  updateProgress();
+}
+function tqa(el){
+  el.classList.toggle('open');
+  el.nextElementSibling.classList.toggle('open');
+}
+function updateProgress(){
+  const all=document.querySelectorAll('.chk input[type=checkbox]');
+  const done=[...all].filter(c=>c.checked);
+  const pct=all.length?Math.round(done.length/all.length*100):0;
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('pct').textContent=pct+'%';
+}
+document.querySelectorAll('.chk input[type=checkbox]').forEach(cb=>{
+  cb.addEventListener('change',function(){
+    this.parentElement.classList.toggle('done',this.checked);
+    updateProgress();
+  });
+});
+updateProgress();
+</script>
+</body>
+</html>

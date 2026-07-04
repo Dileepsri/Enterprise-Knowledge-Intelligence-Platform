@@ -1,0 +1,16 @@
+{
+    "timestamp": "20260627_180945",
+    "model": "Gemini 2.5 Flash",
+    "question": "What is langchain?",
+    "context": "LangChain is a framework for building applications powered by Large Language Models (LLMs).\n\nIt provides components like prompt templates, chains, retrievers, memory, agents, and RAG pipelines.\n\nRAG stands for Retrieval-Augmented Generation. It improves LLM responses by retrieving relevant information before generating an answer.\n\n\nLangChain is an open-source framework used to build applications powered by Large Language Models.\n\nIt provides components such as:\n\nPrompt Templates\n\nChains\n\nMemory\n\nAgents\n\nRetrievers\n\nRAG Pipelines\n\nLangChain is a framework for LLM applications.\n\nnvestment /          \n \n reimbursement Proof          \n \n Resignation Email          \n \n            \n Notice Period – Served/ Not Served          \n \n              \n Shortfall of Notice Period          \n \n          \n \n            \n Leave Balance (PL)          \n \n Gratuity ( If applicable)          \n \n \n \n Representative \nIT Madhur Saxena/ Dharambir/ Mohd Asim \nFinance Dept. Deep Singh Rajput \nAdmin Dept. Anurag Srivastava/ Vikram/ Naveen Y adav \nHR Dept. Parul Arora \n \nContractual Employee Acknowledgment: I understand that it is my responsibility to submit all company issued assets back on  \nJuly 03, 2026 i.e. my official Last Working Day in the organization. I also understand that any damaged assets returned or non-submission \nof assets highlighted by the respective department above will result in the cost of the asset being recovered from my full and f inal \nsettlement with Keywords Studios India Pvt. Ltd. \n \n \n \nContractual Employee Signature \n\nDetails to be shared by Contractual Emp",
+    "answer": "LangChain is an open-source framework for building applications powered by Large Language Models (LLMs). It provides components like prompt templates, chains, retrievers, memory, agents, and RAG pipelines.",
+    "evaluation": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "hallucination": 0.0,
+        "instruction_following": 1.0,
+        "overall_score": 1.0
+    }
+}

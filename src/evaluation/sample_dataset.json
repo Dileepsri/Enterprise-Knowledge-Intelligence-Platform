@@ -1,0 +1,22 @@
+[
+    {
+        "question": "Summarize my resume",
+        "ground_truth": "Provide a concise professional summary of the uploaded resume."
+    },
+    {
+        "question": "List my technical skills",
+        "ground_truth": "Return the programming languages, frameworks, databases and AI technologies mentioned in the resume."
+    },
+    {
+        "question": "Describe my work experience",
+        "ground_truth": "Summarize the professional experience, companies, responsibilities and achievements."
+    },
+    {
+        "question": "What projects have I completed?",
+        "ground_truth": "List all AI, software engineering and academic projects mentioned in the resume."
+    },
+    {
+        "question": "What certifications do I have?",
+        "ground_truth": "Return every certification and training program mentioned in the resume."
+    }
+]
